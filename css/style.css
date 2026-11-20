@@ -17,14 +17,14 @@
     --user-glyph-visible: false;
     --user-glyph-color: #c9a264;
     --user-glyph-cap-color: var(--user-glyph-color);
-    --message-panel-color: #d4ceac;
+    --message-panel-color: #d3d0b2;
     --message-glyph-color: #c9a264;
 
     /* Other global settings: */
     --g_user-min-width: 7em;
     --g_message-min-width: 8em;
     --g_message-panel-margin-left: 1em;
-    --g_message-panel-margin-right: 0.5em;
+    --g_message-panel-margin-right: 1em;
     --g_message-panel-padding-sides: 1em;
     --g_chat-entry-padding-bottom: 0.4em;
 
@@ -124,8 +124,8 @@
                                           h);                           /* hue adjustment */
 
         /* Glyph mask: */
-        -webkit-mask:  url("../images/user-glyph-base.svg");
-        mask: url("../images/user-glyph-base.svg");
+        -webkit-mask:  url("../images/user-glyph-mask.svg");
+        mask: url("../images/user-glyph-mask.svg");
         -webkit-mask-size: var(--_user-glyph-size);
         mask-size: var(--_user-glyph-size);
         -webkit-mask-repeat: var(--_user_glyph-repeat);
@@ -160,8 +160,8 @@
                                               h);                               /* hue adjustment */
 
         /* Glyph mask: */
-        -webkit-mask: url("../images/user-glyph-cap-base.svg");
-        mask: url("../images/user-glyph-cap-base.svg");
+        -webkit-mask: url("../images/user-glyph-cap-mask.svg");
+        mask: url("../images/user-glyph-cap-mask.svg");
         -webkit-mask-size: var(--_user-glyph-size);
         mask-size: var(--_user-glyph-size);
         -webkit-mask-repeat: var(--_user_glyph-repeat);
@@ -200,7 +200,7 @@
 
     /* Panel vertical measurements: */
     /* (see .chat-entry for horizontal measurements) */
-    --_p-overlap-top: 1em;
+    --_p-underlap-top: 1em;
     --_p-padding-top: 0.4em;
     --_p-padding-bottom: 0.4em;
 
@@ -214,9 +214,9 @@
     /* Panel size / positioning: */
     /* Note: The top/bottom padding for this panel is instead specified as padding + transparent border so that */
     /*       the repeat-y masks can be properly clipped */
-    margin-top: calc(-1 * var(--_p-overlap-top));
+    margin-top: calc(-1 * var(--_p-underlap-top));
     border-top: var(--_m-top) solid transparent;
-    padding-top: calc(var(--_p-overlap-top) + var(--_p-padding-top) - var(--_m-top));
+    padding-top: calc(var(--_p-underlap-top) + var(--_p-padding-top) - var(--_m-top));
     margin-left: var(--g_message-panel-margin-left);
     padding-left: var(--g_message-panel-padding-sides);
     margin-right: var(--g_message-panel-margin-right);
@@ -329,7 +329,7 @@
         /* hatch fade (all) */ repeat,
         /* hatch decal */      repeat;
 
-    opacity: 80%;
+    opacity: 85%;
 }
 
 /* Add message glyphs */
@@ -345,7 +345,7 @@
 
     /* Note: The filter: drop-shadow effect on .chat-entry causes the glyph to clip if it extends beyond the body's */
     /*       content-box (typically 8px margin), so extend the glyph's right edge to ensure it is fully rendered */
-    --message-glyph-clip-guard: 100px;
+    --message-glyph-clip-guard: 8px;
 
     /* Set glyph color: */
     /* Clamp --message-glyph-color brightness between 60% and 90%, and max chroma to 0.15 (~37% saturation)  */
@@ -367,8 +367,8 @@
     bottom: 0;
 
     /* Glyph mask: */
-    -webkit-mask:  url("../images/message-glyph-left-base.svg");
-    mask: url("../images/message-glyph-left-base.svg");
+    -webkit-mask:  url("../images/message-glyph-left-mask.svg");
+    mask: url("../images/message-glyph-left-mask.svg");
     -webkit-mask-size: var(--_message-glyph-size);
     mask-size: var(--_message-glyph-size);
     -webkit-mask-repeat: var(--_message-glyph-repeat);
@@ -399,8 +399,8 @@
     bottom: 0;
 
     /* Glyph mask: */
-    -webkit-mask:  url("../images/message-glyph-right-base.svg");
-    mask: url("../images/message-glyph-right-base.svg");
+    -webkit-mask:  url("../images/message-glyph-right-mask.svg");
+    mask: url("../images/message-glyph-right-mask.svg");
     -webkit-mask-size: var(--_message-glyph-size);
     mask-size: var(--_message-glyph-size);
     -webkit-mask-repeat: var(--_message-glyph-repeat);
@@ -445,6 +445,7 @@
     --user-glyph-visible: true;
     --user-glyph-color: #ffffbb;
     --user-glyph-cap-color: #ffffff;
+    --message-glyph-color: #440000;
 }
 
 .chat-entry.role-moderator {
