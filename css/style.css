@@ -26,7 +26,7 @@
     --g_message-panel-margin-left: 1em;
     --g_message-panel-margin-right: 1em;
     --g_message-panel-padding-sides: 1em;
-    --g_chat-entry-padding-bottom: 0.4em;
+    --g_chat-entry-padding-bottom: 0.5em;
 
     /* Chat margins / spacing: */
     margin-top: 0.5em;
@@ -191,6 +191,9 @@
     font-family: Calibri, Arial, sans-serif;
     font-weight: bold;
     letter-spacing: 0.08em;
+
+    /* Prevent foreign language symbols (kana/kanji/etc.) from expanding the line height */
+    line-height: 1;
 }
 
 .chat-entry .message-panel {
@@ -202,7 +205,7 @@
     /* (see .chat-entry for horizontal measurements) */
     --_p-underlap-top: 1em;
     --_p-padding-top: 0.4em;
-    --_p-padding-bottom: 0.4em;
+    --_p-padding-bottom: 0.75em;
 
     /* Mask measurements: */
     --_m-top: 1.2em;      /* height of top mask */
@@ -337,11 +340,11 @@
 /*       glyphs to get clipped by the panel's mask.  So instead, we are attaching to the parent .chat-entry class. */
 .chat-entry {
     /* Shared measurements for sizing/positioning of the below ::before and ::after pseudo-elements: */
-    --_message-glyph-size: 4.7em;
+    --_message-glyph-size: 6em;
     --_message-glyph-repeat: no-repeat;
     --_message-glyph-scale: calc(134 / 232);  /* scale factor to convert the glyph's original 232px width to its 134 px height */
-    --_message-glyph-extend-sides: 0.65em;    /* etxent to which the glyphs extend beyond the left/right edges of the message panel */
-    --_message-glyph-extend-bottom: 0.48em;   /* etxent to which the glyphs extend beyond the bottom edge of the message panel */
+    --_message-glyph-extend-sides: 0.9em;    /* etxent to which the glyphs extend beyond the left/right edges of the message panel */
+    --_message-glyph-extend-bottom: 0.6em;   /* etxent to which the glyphs extend beyond the bottom edge of the message panel */
 
     /* Note: The filter: drop-shadow effect on .chat-entry causes the glyph to clip if it extends beyond the body's */
     /*       content-box (typically 8px margin), so extend the glyph's right edge to ensure it is fully rendered */
@@ -445,12 +448,22 @@
     --user-glyph-visible: true;
     --user-glyph-color: #ffffbb;
     --user-glyph-cap-color: #ffffff;
-    --message-glyph-color: #440000;
 }
 
 .chat-entry.role-moderator {
     /* Theme oveerrides for the moderator role: */
     --user-glyph-visible: true;
     --user-glyph-color: #00dd00;
-    --message-panel-color: #00ff00;
+}
+
+.chat-entry.role-bot {
+    /* Theme oveerrides for the bot role: */
+    --user-panel-color: #000088;
+    --message-panel-color: #0000ff;
+    --message-glyph-color: #000088;
+}
+
+.chat-entry.role-vip {
+    /* Theme oveerrides for the vip role: */
+     --user-glyph-visible: true;
 }
