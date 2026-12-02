@@ -1,0 +1,340 @@
+'use strict';
+
+// Global constants
+const themeColorTargets = Object.freeze({
+    upc:  Object.freeze({ cssProp: '--user-panel-color',      BITFLAG: 1 << 0 }),
+    utc:  Object.freeze({ cssProp: '--user-text-color',       BITFLAG: 1 << 1 }),
+    ugbc: Object.freeze({ cssProp: '--user-glyph-base-color', BITFLAG: 1 << 2 }),
+    ugcc: Object.freeze({ cssProp: '--user-glyph-cap-color',  BITFLAG: 1 << 3 }),
+    mpc:  Object.freeze({ cssProp: '--message-panel-color',   BITFLAG: 1 << 4 }),
+    mgc:  Object.freeze({ cssProp: '--message-glyph-color',   BITFLAG: 1 << 5 }),
+});
+
+// IFFE block to keep thw widget's fieldData (obj.detail.fieldData) and sessionData (obj.detail.session.data) localized
+// to the widget events
+(() => {
+    // Widget data (exposed during [onWidgetLoad] event)
+    let sessionData;
+    let fieldData;
+    let botList;
+    let ignoreList;
+
+    // [onWidgetLoad]:
+    // Called once the custom widget is fully loaded (and after each time the widget does a refresh)
+    window.addEventListener('onWidgetLoad', function (obj) {
+        // Fetch field/session data exposed through the widget
+        fieldData = obj.detail.fieldData;
+        sessionData = obj.detail.session.data;
+        console.log('fieldData', fieldData);
+        console.log('sessionData', sessionData);
+        
+        // Deserialize field strings
+        botList = fieldData['SE_botList'].split(',')
+                                         .map(s => s.trim())
+                                         .filter(s => s.length > 0);
+        ignoreList = fieldData['SE_ignoreList'].split(',')
+                                               .map(s => s.trim())
+                                               .filter(s => s.length > 0);
+
+        // Get theme choices from the widget custom fields and apply them via an inline <style> block on the widget
+        const widgetStyleBlock = createWidgetStyleBlock(fieldData, 'widget-dynamic-styles');
+        console.log('widgetStyleBlock', widgetStyleBlock);
+        document.head.append(widgetStyleBlock);
+    });
+
+    // [onEventReceived]:
+    // Called each time a widget event is received for processing
+    window.addEventListener('onEventReceived', async function (obj) {
+        const eventInfo = obj.detail.event;
+        console.log('eventInfo', eventInfo);
+
+        switch (obj.detail.listener) {
+            // Live event:  New chat message
+            case 'message':
+                const username = eventInfo.data.displayName;
+                if (stringInList(username, ignoreList) === false) {
+                    const message = eventInfo.renderedText;
+                    const themeClassList = getUserRoles(eventInfo.data, botList);
+                    const userColor = eventInfo.data.color;
+                    // TODO: userColorTargetFlags
+                    const userColorTargetFlags = 0;
+                    const userId = eventInfo.data.userId;
+                    const messageId = eventInfo.data.msgId;
+                    console.group('New chat message');
+                    addChatMessage(username, message, themeClassList, userColor, userColorTargetFlags, userId, messageId);
+                    console.groupEnd();
+                }
+                break;
+
+            // Live event:  Delete single message  (by msgId)
+            case 'delete-message':
+                const messageId = eventInfo.msgId;
+                console.group('Delete single chat message');
+                removeSingleMessage(messageId);
+                console.groupEnd();
+                break;
+
+            // Live event:  Delete all messages from a single user  (by userId)
+            case 'delete-messages':
+                const userId = eventInfo.userId;
+                console.group('Delete all chat messages of single user');
+                removeAllMessagesFromUser(userId);
+                console.groupEnd();
+                break;
+
+            // Editor event:  Respond to button clicks
+            case 'event:test':
+                if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendDefaultMessage') {
+                    //TODO: refactor logic for sample messages
+                    let username = 'UserWithSarcasticallyLongNameAndKanaすごい';
+                    let message = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+                    let themeClassList = [];
+                    console.group('Send default Message');
+                    await addTestMessage(username, message, themeClassList, fieldData);
+                    console.groupEnd();
+                }
+                else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendBroadcasterMessage') {
+                    //TODO: refactor logic for sample messages
+                    let username = 'Broadcaster';
+                    let message = "Welcome to the stream!";
+                    let themeClassList = ['role-broadcaster'];
+                    console.group('Send Broadcaster Message');
+                    await addTestMessage(username, message, themeClassList, fieldData);
+                    console.groupEnd();
+                }
+                else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendModMessage') {
+                    //TODO: refactor logic for sample messages
+                    let username = 'Moderator';
+                    let message = "<img alt=\"MercyWing1\" src=\"https://static-cdn.jtvnw.net/emoticons/v2/1003187/default/dark/2.0#e=0\" class=\"emote\"/>⚪<img alt=\"MercyWing2\" src=\"https://static-cdn.jtvnw.net/emoticons/v2/1003189/default/dark/2.0#e=0\" class=\"emote\"/> Hey! Listen!";
+                    let themeClassList = ['role-moderator'];
+                    console.group('Send Moderator Message');
+                    await addTestMessage(username, message, themeClassList, fieldData);
+                    console.groupEnd();
+                }
+                else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendVipMessage') {
+                    //TODO: refactor logic for sample messages
+                    let username = 'Klaudia';
+                    let message = "Yes, please! We want to learn more from you, as a fellow fighting woman!";
+                    let themeClassList = ['role-vip'];
+                    console.group('Send Vip Message');
+                    await addTestMessage(username, message, themeClassList, fieldData);
+                    console.groupEnd();
+                }
+                else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendBotMessage') {
+                    //TODO: refactor logic for sample messages
+                    let username = 'Sery_Bot';
+                    let message = "A 3 minute ad break is starting! Thank you for sticking with us through this break! <img alt=\"seryboDance\" src=\"https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6b30e6913df444a18638bd61781e7c6f/default/dark/2.0#e=0\" class=\"emote\"/> Ads help support my content. Consider subscribing to remove ads and support the stream!";
+                    let themeClassList = ['role-bot'];
+                    console.group('Send Bot Message');
+                    await addTestMessage(username, message, themeClassList, fieldData);
+                    console.groupEnd();
+                }
+                break;
+        }
+    });
+})();
+
+
+// Core event functions
+async function addTestMessage(username, message, themeClassList, fieldData) {
+    // Add a banner above the username to indicate it's a sample/test message
+    const sampleTag = '<div style="position:absolute; margin-top:-1.5em; margin-left:0.3em; padding:0 0.3em 0.3em; font-size:0.6em; color:white; background-color:#00000066;">[Sample Message]</div>';
+    const usernameTest = `${sampleTag}${username}`;
+
+    const userIdTest = `TEST_${username}`;
+
+    const msgIdCounter = await getNextMsgidCounter();
+    const messageIdTest = `TEST_msg${String(msgIdCounter).padStart(10, '0')}`;
+
+    const randomUserColor = '#' + generateRandomHexCode(6);
+    console.log(`Random user color for sample message:  %c${randomUserColor}`, `background-color: ${randomUserColor}; color: black; border: 1px solid grey;`);
+
+    const userColorFlags = getUserColorFlags(fieldData);
+    console.groupCollapsed(`[User color override flags:  ${userColorFlags}]`);
+    console.log(`Value: ${userColorFlags}  (${userColorFlags.toString(2).padStart(8, '0')})`);
+    console.table(Object.entries(themeColorTargets).filter(([k,v]) => (userColorFlags & v.BITFLAG) === v.BITFLAG)
+                                                   .sort(([k,v]) => v.BITFLAG)
+                                                   .map(([k,v]) => ({ bitflag: `${v.BITFLAG.toString().padStart(3, ' ')} (${v.BITFLAG.toString(2).padStart(8, '0')})`, cssProp: v.cssProp })));
+    console.groupEnd();
+
+    addChatMessage(usernameTest, message, themeClassList, randomUserColor, userColorFlags, userIdTest, messageIdTest);
+}
+
+function addChatMessage(username, message, themeCssClassList, userColor, userColorTargetFlags, userId, messageId) {
+    let themeCssClasses = themeCssClassList.map(s => ` ${s}`)
+                                           .join('');
+
+    let styleAttr = '';
+    if (userColorTargetFlags) {
+        let colorStyles = Object.entries(themeColorTargets).filter(([k,v]) => (userColorTargetFlags & v.BITFLAG) === v.BITFLAG)
+                                                           .map(([k,v]) => `${v.cssProp}: ${userColor};`);
+        styleAttr = `style="${colorStyles.join(' ')}"`;
+    }
+
+    let htmlBlock = `
+    <li class="chat-entry${themeCssClasses}" ${styleAttr} data-userid="${userId}" data-messageid="${messageId}">
+        <div class="user-panel">
+            <span class="username">${username}</span>
+        </div>
+        <div class="message-panel">
+            <span class="message-text">${message}</span>
+        </div>
+    </li>
+    `;
+
+    const containers = document.querySelectorAll('.twitch-chat');
+    for (const container of containers) {
+        container.insertAdjacentHTML('beforeend', htmlBlock);
+        console.log('Added chat entry:', container.lastElementChild);
+    }
+}
+
+function removeSingleMessage(messageId) {
+    let itemsRemoved = 0;
+
+    const containers = document.querySelectorAll('.twitch-chat');
+    for (const container of containers) {
+        const targets = container.querySelectorAll(`.chat-entry[data-messageid="${messageId}"]`);
+        for (const target of targets) {
+            target.remove();
+            console.log(`Removed chat entry with messageid "${messageId}":`, target);
+            itemsRemoved++;
+        }
+    }
+
+    console.log(`${itemsRemoved} messages removed`);
+    return itemsRemoved;
+}
+
+function removeAllMessagesFromUser(userId) {
+    let itemsRemoved = 0;
+
+    const containers = document.querySelectorAll('.twitch-chat');
+    for (const container of containers) {
+        const targets = container.querySelectorAll(`.chat-entry[data-userid="${userId}"]`);
+        for (const target of targets) {
+            target.remove();
+            console.log(`Removed chat entry with userid "${userId}":`, target);
+            itemsRemoved++;
+        }
+    }
+
+    console.log(`${itemsRemoved} messages removed`);
+    return itemsRemoved;
+}
+
+
+// Utility functions
+/**
+* @param {SeRecord} fieldData
+* @param {string} blockId
+*/
+function createWidgetStyleBlock(fieldData, blockId) {
+    const widgetStyleBlock = document.createElement('style');
+    widgetStyleBlock.id = blockId;
+
+    widgetStyleBlock.textContent += '.chat-entry {\n';
+    
+    // Apply custom colors from default theme
+    const defaultColors = Object.entries(fieldData).map(([k,v]) => ({ fieldName: k,
+                                                                        regexMatch: k.match(/^SE_default_([^_]+)_custom$/),
+                                                                        color: v
+                                                                    }))
+                                                    .filter(json => json.regexMatch && json.color);
+    for (const defaultColor of defaultColors)
+    {
+        const alias = defaultColor.regexMatch[1];
+        const cssProp = themeColorTargets[alias].cssProp;
+        switch (alias) {
+            case 'ugcc':
+                // For ugcc (user glyph cap color), check first if the color should be inherited from ugbc (user glyph base color)
+                if (fieldData['SE_default_ugcc_option'] === 'inherit') {
+                    const cssBaseProp = themeColorTargets['ugbc'].cssProp;
+                    widgetStyleBlock.textContent += `    ${cssProp}: var(${cssBaseProp});\n`;
+                }
+                else {
+                    widgetStyleBlock.textContent += `    ${cssProp}: ${defaultColor.color};\n`;
+                }
+                break;
+            default:
+                // For all other aliases, use the custom color directly
+                widgetStyleBlock.textContent += `    ${cssProp}: ${defaultColor.color};\n`;
+                break;
+        }
+    }
+
+    // TODO: Check custom color selections for all other roles and update style block accordingly
+
+    widgetStyleBlock.textContent += '}';
+    return widgetStyleBlock;
+}
+
+/**
+* @param {any} eventData
+* @param {string[]} botList
+*/
+function getUserRoles(eventData, botList) {
+    //TODO:  confirm role values
+    let roles = [];
+
+    if (eventData.badges.some(b => b.type === 'broadcaster')) {
+        roles.push('role-broadcaster');
+    }
+    if (eventData.badges.some(b => b.type === 'moderator' || b.type === 'supermoderator')) {
+        roles.push('role-moderator');
+    }
+    if (eventData.badges.some(b => b.type === 'vip')) {
+        roles.push('role-vip');
+    }
+    if (stringInList(eventData.displayName, botList)) {
+        roles.push('role-bot');
+    }
+
+    return roles;
+}
+
+/**
+* @param {string} value
+* @param {string[]} list
+*/
+function stringInList(value, list) {
+    const valueLower = value.trim().toLowerCase();
+    return list.some(s => s.trim().toLowerCase() === valueLower);
+}
+
+async function getNextMsgidCounter() {
+    const counterKey = 'RYZA-CHAT_msgidCounter';
+    const storeVal = await SE_API.store.get(counterKey);
+    let msgIdCounter = storeVal?.value ?? 0;
+    msgIdCounter++;
+    await SE_API.store.set(counterKey, msgIdCounter);
+
+    return msgIdCounter;
+}
+
+/**
+* @param {SeRecord} fieldData
+*/
+function getUserColorFlags(fieldData) {
+    const userColorTargets = Object.entries(fieldData).map(([k,v]) => ({ fieldName: k,
+                                                                         regexMatch: k.match(/^SE_([^_]+)_([^_]+)_option$/),
+                                                                         option: v
+                                                                       }))
+                                                      .filter(json => json.regexMatch && json.option === 'user');
+    const defaultThemeUserColorFlags = userColorTargets.filter(json => json.regexMatch[1] === 'default')
+                                                       .map(json => themeColorTargets[json.regexMatch[2]].BITFLAG)
+                                                       .reduce((acc,flag) => (acc | flag), 0);
+
+    // TODO: Check user color selections for all other roles and update flags
+
+    return defaultThemeUserColorFlags;
+}
+
+/**
+* @param {number} length
+*/
+function generateRandomHexCode(length) {
+    const intMaxEx = 1 << (4 * length);  // 4 bits per hex digit
+    const intRand = Math.floor(Math.random() * intMaxEx);
+    return intRand.toString(16).padStart(length, '0');
+}

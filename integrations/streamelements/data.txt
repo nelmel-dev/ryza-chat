@@ -1,0 +1,18 @@
+{
+  "SE_fontSize": 14,
+  "SE_default_upc_option": "custom",
+  "SE_default_upc_custom": "#783830",
+  "SE_default_utc_option": "custom",
+  "SE_default_utc_custom": "#ffffff",
+  "SE_default_ug_display_option": false,
+  "SE_default_ugbc_option": "custom",
+  "SE_default_ugbc_custom": "#c9a264",
+  "SE_default_ugcc_option": "inherit",
+  "SE_default_ugcc_custom": "",
+  "SE_default_mpc_option": "custom",
+  "SE_default_mpc_custom": "#d3d0b2",
+  "SE_default_mgc_option": "custom",
+  "SE_default_mgc_custom": "#c9a264",
+  "SE_botList": "StreamElements, Nightbot, Moobot, Sery_Bot",
+  "SE_ignoreList": ""
+}

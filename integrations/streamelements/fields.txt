@@ -1,0 +1,142 @@
+{
+  "SE_fontSize": {
+    "type": "slider",
+    "label": "Font size:",
+    "min": 8,
+    "max": 100,
+    "step": 1,
+    "value": 14
+  },
+  "SE_sendDefaultMessage": {
+    "type": "button",
+    "label": "Send Sample Message",
+    "group": "Default Theme"
+  },
+  "SE_default_upc_option": {
+    "type": "dropdown",
+    "label": "User Panel Color:",
+    "options": {
+      "custom": "Custom Color  (from below color picker)",
+      "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Default Theme"
+  },
+  "SE_default_upc_custom": {
+    "type": "colorpicker",
+    "value": "#783830",
+    "group": "Default Theme"
+  },
+  "SE_default_utc_option": {
+    "type": "dropdown",
+    "label": "User Text Color:",
+    "options": {
+      "custom": "Custom Color  (from below color picker)",
+      "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Default Theme"
+  },
+  "SE_default_utc_custom": {
+    "type": "colorpicker",
+    "value": "#ffffff",
+    "group": "Default Theme"
+  },
+  "SE_default_ug_display_option": {
+    "type": "checkbox",
+    "label": "Display User Glyph?",
+    "value": "false",
+    "group": "Default Theme"
+  },
+  "SE_default_ugbc_option": {
+    "type": "dropdown",
+    "label": "User Glyph Base Color:",
+    "options": {
+      "custom": "Custom Color  (from below color picker)",
+      "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Default Theme"
+  },
+  "SE_default_ugbc_custom": {
+    "type": "colorpicker",
+    "value": "#c9a264",
+    "group": "Default Theme"
+  },
+  "SE_default_ugcc_option": {
+    "type": "dropdown",
+    "label": "User Glyph-Cap Color:",
+    "options": {
+      "inherit": "Inherit color from User Glyph Base",
+      "custom": "Custom Color  (from below color picker)",
+      "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
+    },
+    "value": "inherit",
+    "group": "Default Theme"
+  },
+  "SE_default_ugcc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Default Theme"
+  },
+  "SE_default_mpc_option": {
+    "type": "dropdown",
+    "label": "Message Panel Color:",
+    "options": {
+      "custom": "Custom Color  (from below color picker)",
+      "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Default Theme"
+  },
+  "SE_default_mpc_custom": {
+    "type": "colorpicker",
+    "value": "#d3d0b2",
+    "group": "Default Theme"
+  },
+  "SE_default_mgc_option": {
+    "type": "dropdown",
+    "label": "Message Glyph Color:",
+    "options": {
+      "custom": "Custom Color  (from below color picker)",
+      "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Default Theme"
+  },
+  "SE_default_mgc_custom": {
+    "type": "colorpicker",
+    "value": "#c9a264",
+    "group": "Default Theme"
+  },
+  "SE_sendBroadcasterMessage": {
+    "type": "button",
+    "label": "Send Broadcaster Message",
+    "group": "Broadcaster Theme"
+  },
+  "SE_sendModMessage": {
+    "type": "button",
+    "label": "Send Moderator Message",
+    "group": "Moderator Theme"
+  },
+  "SE_sendVipMessage": {
+    "type": "button",
+    "label": "Send Vip Message",
+    "group": "VIP Theme"
+  },
+  "SE_sendBotMessage": {
+    "type": "button",
+    "label": "Send Bot Message",
+    "group": "Bot Theme"
+  },
+  "SE_botList": {
+    "type": "test",
+    "label": "Bot List:  (separated with commas)",
+    "group": "Config"
+  },
+  "SE_ignoreList": {
+    "type": "test",
+    "label": "Ignore List:  (separated with commas)",
+    "group": "Config"
+  }
+}

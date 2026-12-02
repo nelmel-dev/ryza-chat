@@ -1,12 +1,19 @@
 .twitch-chat {
     /* Sizing/Positioning of the panels is specified in em units, which is relative to the current font size */
-    font-size: 16pt;
+    font-size: 14pt;
 
-    display: flex;
-    flex-direction: column;
     list-style: none;
     margin: 0;
     padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-content: flex-start;
+
+    /* To geet the flex items positioned at the bottom of the twitch-chat container, a container height must be explicitely set */
+    /* This forces the container to expand to fill its available space, leaving any unused space within the top of the container */
+    height: 100%;
 }
 
 .chat-entry {
@@ -15,8 +22,8 @@
     --user-panel-color: #783830;
     --user-text-color: #ffffff;
     --user-glyph-visible: false;
-    --user-glyph-color: #c9a264;
-    --user-glyph-cap-color: var(--user-glyph-color);
+    --user-glyph-base-color: #c9a264;
+    --user-glyph-cap-color: var(--user-glyph-base-color);
     --message-panel-color: #d3d0b2;
     --message-glyph-color: #c9a264;
 
@@ -25,7 +32,7 @@
     --g_message-min-width: 8em;
     --g_message-panel-margin-left: 1em;
     --g_message-panel-margin-right: 1em;
-    --g_message-panel-padding-sides: 1em;
+    --g_message-panel-padding-sides: 1.5em;
     --g_chat-entry-padding-bottom: 0.5em;
 
     /* Chat margins / spacing: */
@@ -104,7 +111,7 @@
         padding-left: calc(var(--_user-padding-left) + var(--_user-glyph-offset));
         min-width: calc(var(--g_user-min-width) - var(--_user-glyph-offset));
     }
-    /* Add user glyph */
+    /* Add user glyph base */
     .chat-entry .user-panel::before {
         content: "";
         position: absolute;
@@ -117,11 +124,11 @@
         bottom: var(--_user_glyph-bottom);
 
         /* Set glyph color: */
-        /* Clamp --user-glyph-color brightness between 60% and 90%, and max chroma to 0.15 (~37% saturation)  */
-        --_user-glyph-color-clamp: oklch( from var(--user-glyph-color)  /* source color */
-                                          clamp(0.60, l, 0.90)          /* luminance/brightness adjustment */
-                                          clamp(0, c, 0.15)             /* chroma/saturation adjustment */
-                                          h);                           /* hue adjustment */
+        /* Clamp --user-glyph-base-color brightness between 60% and 90%, and max chroma to 0.15 (~37% saturation)  */
+        --_user-glyph-base-color-clamp: oklch( from var(--user-glyph-base-color)  /* source color */
+                                               clamp(0.60, l, 0.90)               /* luminance/brightness adjustment */
+                                               clamp(0, c, 0.15)                  /* chroma/saturation adjustment */
+                                               h);                                /* hue adjustment */
 
         /* Glyph mask: */
         -webkit-mask:  url("../images/user-glyph-mask.svg");
@@ -134,7 +141,7 @@
         /* Glyph shading: */
         background-image:
             /* user glyph shading */ url("../images/user-glyph-shading.svg"),
-            /* user glyph color */   linear-gradient(var(--_user-glyph-color-clamp));
+            /* user glyph color */   linear-gradient(var(--_user-glyph-base-color-clamp));
         background-size: var(--_user-glyph-size);
         background-repeat: var(--_user_glyph-repeat);
 
@@ -180,9 +187,9 @@
 
 .chat-entry .username {
     /* Set text color: */
-    /* Clamp --user-text-color min brightness to 80%, and max chroma to 0.15 (~37% saturation)  */
+    /* Clamp --user-text-color min brightness to 90%, and max chroma to 0.15 (~37% saturation)  */
     --_user-text-color-clamp: oklch( from var(--user-text-color)  /* source color */
-                                     clamp(0.80, l, 1.00)         /* luminance/brightness adjustment */
+                                     clamp(0.90, l, 1.00)         /* luminance/brightness adjustment */
                                      clamp(0, c, 0.15)            /* chroma/saturation adjustment */
                                      h);                          /* hue adjustment */
 
@@ -343,8 +350,8 @@
     --_message-glyph-size: 6em;
     --_message-glyph-repeat: no-repeat;
     --_message-glyph-scale: calc(134 / 232);  /* scale factor to convert the glyph's original 232px width to its 134 px height */
-    --_message-glyph-extend-sides: 0.9em;    /* etxent to which the glyphs extend beyond the left/right edges of the message panel */
-    --_message-glyph-extend-bottom: 0.6em;   /* etxent to which the glyphs extend beyond the bottom edge of the message panel */
+    --_message-glyph-extend-sides: 0.9em;     /* etxent to which the glyphs extend beyond the left/right edges of the message panel */
+    --_message-glyph-extend-bottom: 0.6em;    /* etxent to which the glyphs extend beyond the bottom edge of the message panel */
 
     /* Note: The filter: drop-shadow effect on .chat-entry causes the glyph to clip if it extends beyond the body's */
     /*       content-box (typically 8px margin), so extend the glyph's right edge to ensure it is fully rendered */
@@ -446,14 +453,19 @@
     --user-panel-color: #ff0000;
     --user-text-color: #ffffbb;
     --user-glyph-visible: true;
-    --user-glyph-color: #ffffbb;
+    --user-glyph-base-color: #ffffbb;
     --user-glyph-cap-color: #ffffff;
 }
 
 .chat-entry.role-moderator {
     /* Theme oveerrides for the moderator role: */
     --user-glyph-visible: true;
-    --user-glyph-color: #00dd00;
+    --user-glyph-base-color: #00dd00;
+}
+
+.chat-entry.role-vip {
+    /* Theme oveerrides for the vip role: */
+     --user-glyph-visible: true;
 }
 
 .chat-entry.role-bot {
@@ -461,9 +473,4 @@
     --user-panel-color: #000088;
     --message-panel-color: #0000ff;
     --message-glyph-color: #000088;
-}
-
-.chat-entry.role-vip {
-    /* Theme oveerrides for the vip role: */
-     --user-glyph-visible: true;
 }
