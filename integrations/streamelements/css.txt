@@ -449,30 +449,3 @@
     height: 1lh;
     vertical-align: top;
 }
-
-.chat-entry.role-broadcaster {
-    /* Theme oveerrides for the broadcaster role: */
-    --user-panel-color: #ff0000;
-    --user-text-color: #ffffbb;
-    --user-glyph-visible: true;
-    --user-glyph-base-color: #ffffbb;
-    --user-glyph-cap-color: #ffffff;
-}
-
-.chat-entry.role-moderator {
-    /* Theme oveerrides for the moderator role: */
-    --user-glyph-visible: true;
-    --user-glyph-base-color: #00dd00;
-}
-
-.chat-entry.role-vip {
-    /* Theme oveerrides for the vip role: */
-     --user-glyph-visible: true;
-}
-
-.chat-entry.role-bot {
-    /* Theme oveerrides for the bot role: */
-    --user-panel-color: #000088;
-    --message-panel-color: #0000ff;
-    --message-glyph-color: #000088;
-}

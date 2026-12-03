@@ -28,7 +28,17 @@ const themeColorTargets = Object.freeze({
         console.log('fieldData', fieldData);
         console.log('sessionData', sessionData);
         
-        // Deserialize field strings
+        // Prepare the theme orchestrator based on current settings from the theme fields
+        const defaultRoleName = 'default';
+        const rankedSpecialtyRoleNames = new Map([
+            [1, 'broadcaster'],
+            [2, 'bot'],
+            [3, 'moderator'],
+            [4, 'vip']
+        ]);
+        const themeOrchestrator = new ThemeOrchestrator(fieldData, defaultRoleName, rankedSpecialtyRoleNames);
+
+        // Deserialize strings from config fields
         botList = fieldData['SE_botList'].split(',')
                                          .map(s => s.trim())
                                          .filter(s => s.length > 0);
@@ -36,8 +46,8 @@ const themeColorTargets = Object.freeze({
                                                .map(s => s.trim())
                                                .filter(s => s.length > 0);
 
-        // Get theme choices from the widget custom fields and apply them via an inline <style> block on the widget
-        const widgetStyleBlock = createWidgetStyleBlock(fieldData, 'widget-dynamic-styles');
+        // Apply an inline <style> block to the widget containing the global theme options
+        const widgetStyleBlock = createWidgetStyleBlock(themeOrchestrator, 'widget-dynamic-styles');
         console.log('widgetStyleBlock', widgetStyleBlock);
         document.head.append(widgetStyleBlock);
     });
@@ -135,6 +145,8 @@ const themeColorTargets = Object.freeze({
 })();
 
 
+
+
 // Core event functions
 async function addTestMessage(username, message, themeClassList, fieldData) {
     // Add a banner above the username to indicate it's a sample/test message
@@ -224,48 +236,35 @@ function removeAllMessagesFromUser(userId) {
 }
 
 
+
+
 // Utility functions
 /**
-* @param {SeRecord} fieldData
+* @param {ThemeOrchestrator} themeOrchestrator
 * @param {string} blockId
 */
-function createWidgetStyleBlock(fieldData, blockId) {
+function createWidgetStyleBlock(themeOrchestrator, blockId) {
     const widgetStyleBlock = document.createElement('style');
     widgetStyleBlock.id = blockId;
 
     widgetStyleBlock.textContent += '.chat-entry {\n';
-    
-    // Apply custom colors from default theme
-    const defaultColors = Object.entries(fieldData).map(([k,v]) => ({ fieldName: k,
-                                                                        regexMatch: k.match(/^SE_default_([^_]+)_custom$/),
-                                                                        color: v
-                                                                    }))
-                                                    .filter(json => json.regexMatch && json.color);
-    for (const defaultColor of defaultColors)
+    const defaultStyles = themeOrchestrator.getDefaultRoleStyles();
+    for (const style of defaultStyles)
     {
-        const alias = defaultColor.regexMatch[1];
-        const cssProp = themeColorTargets[alias].cssProp;
-        switch (alias) {
-            case 'ugcc':
-                // For ugcc (user glyph cap color), check first if the color should be inherited from ugbc (user glyph base color)
-                if (fieldData['SE_default_ugcc_option'] === 'inherit') {
-                    const cssBaseProp = themeColorTargets['ugbc'].cssProp;
-                    widgetStyleBlock.textContent += `    ${cssProp}: var(${cssBaseProp});\n`;
-                }
-                else {
-                    widgetStyleBlock.textContent += `    ${cssProp}: ${defaultColor.color};\n`;
-                }
-                break;
-            default:
-                // For all other aliases, use the custom color directly
-                widgetStyleBlock.textContent += `    ${cssProp}: ${defaultColor.color};\n`;
-                break;
+        widgetStyleBlock.textContent += `    ${style.cssProp}: ${style.cssValue};\n`;
+    }
+    widgetStyleBlock.textContent += '}';
+
+    const specializedStyles = themeOrchestrator.getRankOrderedSpecializedRoleStyles(true);
+    for (const styleGroup of specializedStyles) {
+        widgetStyleBlock.textContent += `\n\n.chat-entry.role-${styleGroup.roleName} {\n`;
+        for (const style of styleGroup.styleList)
+        {
+            widgetStyleBlock.textContent += `    ${style.cssProp}: ${style.cssValue};\n`;
         }
+        widgetStyleBlock.textContent += '}';
     }
 
-    // TODO: Check custom color selections for all other roles and update style block accordingly
-
-    widgetStyleBlock.textContent += '}';
     return widgetStyleBlock;
 }
 
@@ -286,6 +285,7 @@ function getUserRoles(eventData, botList) {
     if (eventData.badges.some(b => b.type === 'vip')) {
         roles.push('role-vip');
     }
+    //TODO:  also check for chatbot badge
     if (stringInList(eventData.displayName, botList)) {
         roles.push('role-bot');
     }
@@ -337,4 +337,177 @@ function generateRandomHexCode(length) {
     const intMaxEx = 1 << (4 * length);  // 4 bits per hex digit
     const intRand = Math.floor(Math.random() * intMaxEx);
     return intRand.toString(16).padStart(length, '0');
+}
+
+
+
+
+// Utility classes
+class ThemeOrchestrator {
+    /** @type {string} */
+    static #userGlyphCssProp;
+    /** @type {Readonly<Record<string, Readonly<{ cssProp: string, BITFLAG: number }>>>} */
+    static #themeColorTargets;
+
+    /** @type {SeRecord} */
+    #fieldData;
+    /** @type {string} */
+    #defaultRoleName;
+    /** @type {Map<number, string>} */
+    #rankedSpecialtyRoleNames;
+
+    static {
+        this.#userGlyphCssProp = '--user-glyph-visible';
+        this.#themeColorTargets = Object.freeze({
+            upc:  Object.freeze({ cssProp: '--user-panel-color',      BITFLAG: 1 << 0 }),
+            utc:  Object.freeze({ cssProp: '--user-text-color',       BITFLAG: 1 << 1 }),
+            ugbc: Object.freeze({ cssProp: '--user-glyph-base-color', BITFLAG: 1 << 2 }),
+            ugcc: Object.freeze({ cssProp: '--user-glyph-cap-color',  BITFLAG: 1 << 3 }),
+            mpc:  Object.freeze({ cssProp: '--message-panel-color',   BITFLAG: 1 << 4 }),
+            mgc:  Object.freeze({ cssProp: '--message-glyph-color',   BITFLAG: 1 << 5 }),
+        });
+    }
+
+
+    /**
+    * @param {SeRecord} fieldData
+    * @param {string} defaultRoleName
+    * @param {Map<number, string>} rankedSpecialtyRoleNames
+    */
+    constructor(fieldData, defaultRoleName, rankedSpecialtyRoleNames) {
+        this.#fieldData = fieldData;
+        this.#defaultRoleName = defaultRoleName;
+        this.#rankedSpecialtyRoleNames = rankedSpecialtyRoleNames;
+
+        const rawRoleCount = 1 + this.#rankedSpecialtyRoleNames.size;
+        const distinctRoleCount = new Set([this.#defaultRoleName, ...this.#rankedSpecialtyRoleNames.values()]).size;
+        console.assert(rawRoleCount === distinctRoleCount, '%cThemeOrchestrator:%c Duplicate role names detected for the defaultRoleName and rankedSpecialtyRoleNames inputs', 'font-weight:bold;', '');
+    }
+
+    /**
+    * @returns {Array<{ cssProp: string, cssValue: string }>}
+    */
+    getDefaultRoleStyles() {
+        const styleList = [];
+
+        const displayUserGlyphValue = this.#fieldData[`SE_${this.#defaultRoleName}_ug_display_option`];
+        if (displayUserGlyphValue !== undefined) {
+            styleList.push({cssProp: ThemeOrchestrator.#userGlyphCssProp, cssValue: displayUserGlyphValue});
+        }
+
+        const regex = new RegExp(`^SE_${this.#defaultRoleName}_([^_]+)_custom\$`);
+        const customColors = Object.entries(this.#fieldData).map(([k,v]) => ({ fieldName: k,
+                                                                               regexMatch: k.match(regex),
+                                                                               color: v
+                                                                            }))
+                                                        .filter(json => json.regexMatch);
+        for (const customColor of customColors)
+        {
+            let cssValue;
+
+            const alias = customColor.regexMatch[1];
+            const cssProp = ThemeOrchestrator.#themeColorTargets[alias].cssProp;
+            switch (alias) {
+                case 'ugcc':
+                    // For ugcc (user glyph cap color), check first if the color should be inherited from ugbc (user glyph base color)
+                    console.log('default: ugcc block');
+                    const ugccOption = this.#fieldData[`SE_${this.#defaultRoleName}_ugcc_option`];
+                    if (ugccOption === 'inherit') {
+                        const cssBaseProp = ThemeOrchestrator.#themeColorTargets['ugbc'].cssProp;
+                        cssValue = `var(${cssBaseProp})`;
+                    }
+                    else {
+                        cssValue = customColor.color;
+                    }
+                    break;
+                default:
+                    // For all other aliases, use the custom color directly
+                    cssValue = customColor.color;
+                    break;
+            }
+
+            if (cssValue) {
+                styleList.push({cssProp: cssProp, cssValue: cssValue});
+            }
+        }
+
+        return styleList;
+    }
+
+    /**
+    * @param {boolean} reverseOrder
+    * @returns {Array<{ rank: number, roleName: string, styleList: Array<{ cssProp: string, cssValue: string }> }>}
+    */
+    getRankOrderedSpecializedRoleStyles(reverseOrder) {
+        const rankedStyleList = [];
+
+        let sortedRanks = [...this.#rankedSpecialtyRoleNames.keys()].sort((a,b) => Number(a) - Number(b));
+        if (reverseOrder === true) {
+            sortedRanks = sortedRanks.reverse();
+        }
+        for (const rank of sortedRanks) {
+            const roleName = this.#rankedSpecialtyRoleNames.get(rank);
+            const styleList = this.getSpecializedRoleStyles(roleName);
+            rankedStyleList.push({ rank: rank, roleName: roleName, styleList: styleList})
+        }
+
+        return rankedStyleList;
+    }
+
+    /**
+    * @param {string} specialtyRoleName
+    * @returns {Array<{ cssProp: string, cssValue: string }>}
+    */
+    getSpecializedRoleStyles(specialtyRoleName) {
+        const styleList = [];
+
+        const displayUserGlyphValue = this.#fieldData[`SE_${specialtyRoleName}_ug_display_option`];
+        if (displayUserGlyphValue !== undefined && displayUserGlyphValue !== 'default') {
+            styleList.push({cssProp: ThemeOrchestrator.#userGlyphCssProp, cssValue: displayUserGlyphValue});
+        }
+
+        const regex = new RegExp(`^SE_${specialtyRoleName}_([^_]+)_custom\$`);
+        const customColors = Object.entries(this.#fieldData).map(([k,v]) => ({ fieldName: k,
+                                                                               regexMatch: k.match(regex),
+                                                                               color: v
+                                                                            }))
+                                                            .filter(json => json.regexMatch);
+        for (const customColor of customColors)
+        {
+            let cssValue;
+
+            const alias = customColor.regexMatch[1];
+            const option = this.#fieldData[`SE_${specialtyRoleName}_${alias}_option`];
+            if (option === 'inherit' || option === 'custom' || option === 'user-c') {
+                const cssProp = ThemeOrchestrator.#themeColorTargets[alias].cssProp;
+                switch (alias) {
+                    case 'ugcc':
+                        // For ugcc (user glyph cap color), check first if the color should be inherited from ugbc (user glyph base color)
+                        console.log(`${specialtyRoleName}: ugcc block`);
+                        if (option === 'inherit') {
+                            const cssBaseProp = ThemeOrchestrator.#themeColorTargets['ugbc'].cssProp;
+                            cssValue = `var(${cssBaseProp})`;
+                        }
+                        else {
+                            cssValue = customColor.color;
+                        }
+                        break;
+                    default:
+                        // For all other aliases, use the custom color directly
+                        cssValue = customColor.color;
+                        break;
+                }
+
+                if (cssValue) {
+                    styleList.push({cssProp: cssProp, cssValue: cssValue});
+                }
+            }
+        }
+
+        return styleList;
+    }
+
+    getUserStyles() {
+        //TODO
+    }
 }

@@ -114,9 +114,237 @@
     "label": "Send Broadcaster Message",
     "group": "Broadcaster Theme"
   },
+  "SE_broadcaster_upc_option": {
+    "type": "dropdown",
+    "label": "User Panel Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_upc_custom": {
+    "type": "colorpicker",
+    "value": "#ff0000",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_utc_option": {
+    "type": "dropdown",
+    "label": "User Text Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_utc_custom": {
+    "type": "colorpicker",
+    "value": "#ffffbb",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_ug_display_option": {
+    "type": "dropdown",
+    "label": "Display User Glyph?",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "true": "Yes",
+      "false": "No"
+    },
+    "value": "true",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_ugbc_option": {
+    "type": "dropdown",
+    "label": "User Glyph Base Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_ugbc_custom": {
+    "type": "colorpicker",
+    "value": "#ffffbb",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_ugcc_option": {
+    "type": "dropdown",
+    "label": "User Glyph-Cap Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "inherit": "Inherit color from User Glyph Base",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_ugcc_custom": {
+    "type": "colorpicker",
+    "value": "#ffffff",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_mpc_option": {
+    "type": "dropdown",
+    "label": "Message Panel Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_mpc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_mgc_option": {
+    "type": "dropdown",
+    "label": "Message Glyph Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "Broadcaster Theme"
+  },
+  "SE_broadcaster_mgc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Broadcaster Theme"
+  },
   "SE_sendModMessage": {
     "type": "button",
     "label": "Send Moderator Message",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_upc_option": {
+    "type": "dropdown",
+    "label": "User Panel Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_upc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_utc_option": {
+    "type": "dropdown",
+    "label": "User Text Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_utc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_ug_display_option": {
+    "type": "dropdown",
+    "label": "Display User Glyph?",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "true": "Yes",
+      "false": "No"
+    },
+    "value": "true",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_ugbc_option": {
+    "type": "dropdown",
+    "label": "User Glyph Base Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_ugbc_custom": {
+    "type": "colorpicker",
+    "value": "#00dd00",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_ugcc_option": {
+    "type": "dropdown",
+    "label": "User Glyph-Cap Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "inherit": "Inherit color from User Glyph Base",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "inherit",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_ugcc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_mpc_option": {
+    "type": "dropdown",
+    "label": "Message Panel Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_mpc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_mgc_option": {
+    "type": "dropdown",
+    "label": "Message Glyph Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "Moderator Theme"
+  },
+  "SE_moderator_mgc_custom": {
+    "type": "colorpicker",
+    "value": "",
     "group": "Moderator Theme"
   },
   "SE_sendVipMessage": {
@@ -124,19 +352,249 @@
     "label": "Send Vip Message",
     "group": "VIP Theme"
   },
+  "SE_vip_upc_option": {
+    "type": "dropdown",
+    "label": "User Panel Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "VIP Theme"
+  },
+  "SE_vip_upc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "VIP Theme"
+  },
+  "SE_vip_utc_option": {
+    "type": "dropdown",
+    "label": "User Text Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "VIP Theme"
+  },
+  "SE_vip_utc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "VIP Theme"
+  },
+  "SE_vip_ug_display_option": {
+    "type": "dropdown",
+    "label": "Display User Glyph?",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "true": "Yes",
+      "false": "No"
+    },
+    "value": "true",
+    "group": "VIP Theme"
+  },
+  "SE_vip_ugbc_option": {
+    "type": "dropdown",
+    "label": "User Glyph Base Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "VIP Theme"
+  },
+  "SE_vip_ugbc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "VIP Theme"
+  },
+  "SE_vip_ugcc_option": {
+    "type": "dropdown",
+    "label": "User Glyph-Cap Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "inherit": "Inherit color from User Glyph Base",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "VIP Theme"
+  },
+  "SE_vip_ugcc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "VIP Theme"
+  },
+  "SE_vip_mpc_option": {
+    "type": "dropdown",
+    "label": "Message Panel Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "VIP Theme"
+  },
+  "SE_vip_mpc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "VIP Theme"
+  },
+  "SE_vip_mgc_option": {
+    "type": "dropdown",
+    "label": "Message Glyph Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "VIP Theme"
+  },
+  "SE_vip_mgc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "VIP Theme"
+  },
   "SE_sendBotMessage": {
     "type": "button",
     "label": "Send Bot Message",
     "group": "Bot Theme"
   },
+  "SE_bot_upc_option": {
+    "type": "dropdown",
+    "label": "User Panel Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Bot Theme"
+  },
+  "SE_bot_upc_custom": {
+    "type": "colorpicker",
+    "value": "#000088",
+    "group": "Bot Theme"
+  },
+  "SE_bot_utc_option": {
+    "type": "dropdown",
+    "label": "User Text Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "default",
+    "group": "Bot Theme"
+  },
+  "SE_bot_utc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Bot Theme"
+  },
+  "SE_bot_ug_display_option": {
+    "type": "dropdown",
+    "label": "Display User Glyph?",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "true": "Yes",
+      "false": "No"
+    },
+    "value": "default",
+    "group": "Bot Theme"
+  },
+  "SE_bot_ugbc_option": {
+    "type": "dropdown",
+    "label": "User Glyph Base Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Bot Theme"
+  },
+  "SE_bot_ugbc_custom": {
+    "type": "colorpicker",
+    "value": "#000088",
+    "group": "Bot Theme"
+  },
+  "SE_bot_ugcc_option": {
+    "type": "dropdown",
+    "label": "User Glyph-Cap Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "inherit": "Inherit color from User Glyph Base",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "inherit",
+    "group": "Bot Theme"
+  },
+  "SE_bot_ugcc_custom": {
+    "type": "colorpicker",
+    "value": "",
+    "group": "Bot Theme"
+  },
+  "SE_bot_mpc_option": {
+    "type": "dropdown",
+    "label": "Message Panel Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Bot Theme"
+  },
+  "SE_bot_mpc_custom": {
+    "type": "colorpicker",
+    "value": "#0000ff",
+    "group": "Bot Theme"
+  },
+  "SE_bot_mgc_option": {
+    "type": "dropdown",
+    "label": "Message Glyph Color:",
+    "options": {
+      "default": "--no change--  (reuse option from default theme)",
+      "custom": "Custom Color  (from below color picker)",
+      "user-d": "User's Color  (if user color is unassigned, reuse option from default theme)",
+      "user-c": "User's Color  (if user color is unassigned, use color from below color picker)"
+    },
+    "value": "custom",
+    "group": "Bot Theme"
+  },
+  "SE_bot_mgc_custom": {
+    "type": "colorpicker",
+    "value": "#000088",
+    "group": "Bot Theme"
+  },
   "SE_botList": {
-    "type": "test",
+    "type": "text",
     "label": "Bot List:  (separated with commas)",
+    "value": "",
     "group": "Config"
   },
   "SE_ignoreList": {
-    "type": "test",
+    "type": "text",
     "label": "Ignore List:  (separated with commas)",
+    "value": "",
     "group": "Config"
   }
 }
