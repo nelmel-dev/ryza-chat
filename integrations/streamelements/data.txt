@@ -1,6 +1,6 @@
 {
   "SE_fontSize": 14,
-  "SE_default_upc_option": "custom",
+  "SE_default_upc_option": "user",
   "SE_default_upc_custom": "#783830",
   "SE_default_utc_option": "custom",
   "SE_default_utc_custom": "#ffffff",
