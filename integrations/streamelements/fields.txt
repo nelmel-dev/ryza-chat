@@ -128,7 +128,7 @@
   },
   "SE_broadcaster_upc_custom": {
     "type": "colorpicker",
-    "value": "#ff0000",
+    "value": "#bb0000",
     "group": "Overrides -> Broadcaster Theme"
   },
   "SE_broadcaster_utc_option": {
@@ -587,13 +587,13 @@
   },
   "SE_botList": {
     "type": "text",
-    "label": "Bot List:  (separated with commas)",
+    "label": "Bot Users List:  (separated with commas) ⠀⠀⠀⠀ ⠀⟪Twitch-authorized chat bots are ⠀⠀⠀⠀⠀⠀⠀⠀ ⠀automatically included⟫",
     "value": "",
     "group": "⚙️ Config"
   },
   "SE_ignoreList": {
     "type": "text",
-    "label": "Ignore List:  (separated with commas)",
+    "label": "Ignored Users List:  (separated with commas) ⠀ ⠀⟪Chat messages from these users will be ⠀⠀⠀ ⠀skipped⟫",
     "value": "",
     "group": "⚙️ Config"
   }

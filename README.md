@@ -5,11 +5,14 @@ Creating a Twitch-integrated chat overlay which is stylized after the dialog box
 ![Reference screenshot from the Atelier Ryza game](screenshots/reference.png)
 
 ## Progress:
-Updated StreamElements integration to allow theming based on the user's Twitch color\
-![Integration as a StreamElements custom widget](screenshots/ryza-0.12-scrreenshot01.png)
+Updated display/styling for localized usernames and cleaned up codebase
+- **css:**  Added top fade to the twitch-chat container
+- **css/js:**  Added check for localized names and updated output to display both names
+- **js:**  Corrected Lead Moderator badge check in getUserRoles()
+- **js:**  Updated bot check in getUserRoles() to also check if the user has the Chat Bot badge
+- **js:**  Refactored sample message logic into a dedicated SampleMessagePool static class
 
-Moderator theming override to recolor the user panel with the user's Twitch color:\
-![User color ovveride for Moderator role](screenshots/ryza-0.12-scrreenshot02.png)
+![Updated output for localized usernames](screenshots/ryza-0.13-scrreenshot01.png)
 
 ## JSFiddle:
-[ryza-chat 0.12](https://jsfiddle.net/nelmel_dev/m9ux56t7/)
+[ryza-chat 0.13](https://jsfiddle.net/nelmel_dev/7pruvnta/)

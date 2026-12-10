@@ -14,7 +14,7 @@
   "SE_default_mgc_option": "custom",
   "SE_default_mgc_custom": "#c9a264",
   "SE_broadcaster_upc_option": "custom",
-  "SE_broadcaster_upc_custom": "#ff0000",
+  "SE_broadcaster_upc_custom": "#bb0000",
   "SE_broadcaster_utc_option": "custom",
   "SE_broadcaster_utc_custom": "#ffffbb",
   "SE_broadcaster_ug_display_option": "true",
@@ -65,6 +65,6 @@
   "SE_bot_mpc_custom": "#0000ff",
   "SE_bot_mgc_option": "custom",
   "SE_bot_mgc_custom": "#000088",
-  "SE_botList": "StreamElements, Nightbot, Moobot, Sery_Bot",
+  "SE_botList": "",
   "SE_ignoreList": ""
 }

@@ -11,9 +11,12 @@
     justify-content: flex-end;
     align-content: flex-start;
 
-    /* To geet the flex items positioned at the bottom of the twitch-chat container, a container height must be explicitely set */
+    /* To get the flex items positioned at the bottom of the twitch-chat container, a container height must be explicitly set */
     /* This forces the container to expand to fill its available space, leaving any unused space within the top of the container */
     height: 100%;
+
+    -webkit-mask: linear-gradient(to bottom, transparent, #ffffff22 0.2em, #ffffffdd 0.8em, #ffffffff 1em);
+    mask: linear-gradient(to bottom, transparent, #ffffff22 0.2em, #ffffffdd 0.8em, #ffffffff 1em);
 }
 
 .chat-entry {
@@ -201,6 +204,12 @@
 
     /* Prevent foreign language symbols (kana/kanji/etc.) from expanding the line height */
     line-height: 1;
+}
+
+.chat-entry .username .sys-name {
+    color: oklch(from var(--_user-text-color-clamp) calc(l*0.95) c h);
+    font-size: 0.9em;
+    font-weight: normal;
 }
 
 .chat-entry .message-panel {
@@ -443,7 +452,7 @@
     line-height: 1;
 }
 
-.chat-entry .message-text .emote {
+.chat-entry .message-text img.emote {
     height: 1lh;
     vertical-align: top;
 }
@@ -468,7 +477,7 @@
 
 .chat-entry.role-broadcaster {
     /* Theme oveerrides for the broadcaster role: */
-    --user-panel-color: #ff0000;
+    --user-panel-color: #bb0000;
     --user-text-color: #ffffbb;
     --user-glyph-visible: true;
     --user-glyph-base-color: #ffffbb;

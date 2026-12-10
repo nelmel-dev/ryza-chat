@@ -5,8 +5,8 @@
     // Widget data (exposed during [onWidgetLoad] event)
     let fieldData;          // = obj.detail.fieldData
     let sessionData;        // = obj.detail.session.data
-    let themeOrchestrator;  // derived from fieldData and default/specialty role names
-    let botList;            // defived from fieldData.SE_botList
+    let themeOrchestrator;  // derived from fieldData (and default/specialty role names)
+    let botList;            // derived from fieldData.SE_botList
     let ignoreList;         // derived from fieldData.SE_ignoreList
 
     // [onWidgetLoad]:
@@ -15,8 +15,8 @@
         // Fetch field/session data exposed through the widget
         fieldData = obj.detail.fieldData;
         sessionData = obj.detail.session.data;
-        console.log('fieldData', fieldData);
-        console.log('sessionData', sessionData);
+        console.log('onWidgetLoad: fieldData', fieldData);
+        console.log('onWidgetLoad: sessionData', sessionData);
         
         // Prepare the theme orchestrator based on current settings from the theme fields
         const defaultRoleName = 'default';
@@ -45,15 +45,17 @@
     // [onEventReceived]:
     // Called each time a widget event is received for processing
     window.addEventListener('onEventReceived', async function (obj) {
-        console.log('listener', obj.detail.listener);
+        const listener = obj.detail.listener;
+        console.log('onEventReceived: listener', listener);
         const eventInfo = obj.detail.event;
-        console.log('eventInfo', eventInfo);
+        console.log('onEventReceived: eventInfo', eventInfo);
 
-        switch (obj.detail.listener) {
+        switch (listener) {
             // Live event:  New chat message
             case 'message':
-                const username = eventInfo.data.displayName;
-                if (stringInList(username, ignoreList) === false) {
+                const displayName = eventInfo.data.displayName;
+                const sysName = eventInfo.data.nick;
+                if (stringInList(displayName, ignoreList) === false) {
                     const message = eventInfo.renderedText;
                     const userRoles = getUserRoles(eventInfo.data, botList);
                     const themeClassList = userRoles.map(s => `role-${s}`);
@@ -61,7 +63,7 @@
                     const userId = eventInfo.data.userId;
                     const messageId = eventInfo.data.msgId;
                     console.group('New chat message');
-                    addChatMessage(username, message, themeClassList, userInlineStyleList, userId, messageId);
+                    addChatMessage(displayName, sysName, message, themeClassList, userInlineStyleList, userId, messageId);
                     console.groupEnd();
                 }
                 break;
@@ -87,52 +89,42 @@
                 console.log('Editor event:', `listener "${eventInfo.listener}"`, `field "${eventInfo.field}"`);
 
                 if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendDefaultMessage') {
-                    //TODO: refactor logic for sample messages
-                    let username = 'UserWithSarcasticallyLongNameAndKanaすごい';
-                    let message = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
-                    let userRoles = [];
+                    const { displayName, sysName, message } = SampleMessagePool.getMessage(null);
+                    const userRoles = [];
                     console.group('Send default Message');
-                    await addTestMessage(username, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, message, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
 
                 else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendBroadcasterMessage') {
-                    //TODO: refactor logic for sample messages
-                    let username = 'Broadcaster';
-                    let message = "Welcome to the stream!";
-                    let userRoles = ['broadcaster'];
+                    const { displayName, sysName, message } = SampleMessagePool.getMessage('broadcaster+');
+                    const userRoles = ['broadcaster'];
                     console.group('Send Broadcaster Message');
-                    await addTestMessage(username, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, message, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
 
                 else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendModMessage') {
-                    //TODO: refactor logic for sample messages
-                    let username = 'Moderator';
-                    let message = "<img alt=\"MercyWing1\" src=\"https://static-cdn.jtvnw.net/emoticons/v2/1003187/default/dark/2.0#e=0\" class=\"emote\"/>⚪<img alt=\"MercyWing2\" src=\"https://static-cdn.jtvnw.net/emoticons/v2/1003189/default/dark/2.0#e=0\" class=\"emote\"/> Hey! Listen!";
-                    let userRoles = ['moderator'];
+                    const { displayName, sysName, message } = SampleMessagePool.getMessage('moderator');
+                    const userRoles = ['moderator'];
                     console.group('Send Moderator Message');
-                    await addTestMessage(username, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, message, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
 
                 else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendVipMessage') {
-                    //TODO: refactor logic for sample messages
-                    let username = 'Klaudia';
-                    let message = "Yes, please! We want to learn more from you, as a fellow fighting woman!";
-                    let userRoles = ['vip'];
+                    const { displayName, sysName, message } = SampleMessagePool.getMessage('vip+');
+                    const userRoles = ['vip'];
                     console.group('Send Vip Message');
-                    await addTestMessage(username, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, message, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
 
                 else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendBotMessage') {
-                    //TODO: refactor logic for sample messages
-                    let username = 'Sery_Bot';
-                    let message = "A 3 minute ad break is starting! Thank you for sticking with us through this break! <img alt=\"seryboDance\" src=\"https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6b30e6913df444a18638bd61781e7c6f/default/dark/2.0#e=0\" class=\"emote\"/> Ads help support my content. Consider subscribing to remove ads and support the stream!";
-                    let userRoles = ['bot'];
+                    const { displayName, sysName, message } = SampleMessagePool.getMessage('bot+');
+                    const userRoles = ['bot'];
                     console.group('Send Bot Message');
-                    await addTestMessage(username, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, message, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
                 break;
@@ -143,22 +135,25 @@
 
 
 
+//-----------------------------------------------------------------------
 // Core event functions
+//-----------------------------------------------------------------------
 /**
-* @param {string} username
+* @param {string} displayName
+* @param {string} sysName
 * @param {string} message
 * @param {string[]} userRoles
 * @param {ThemeOrchestrator} themeOrchestrator
 * @returns {Promise<void>}
 */
-async function addTestMessage(username, message, userRoles, themeOrchestrator) {
+async function addTestMessage(displayName, sysName, message, userRoles, themeOrchestrator) {
     // Add a banner above the username to indicate it's a sample/test message
     const sampleTag = '<div style="position:absolute; margin-top:-1.5em; margin-left:0.3em; padding:0 0.3em 0.3em; font-size:0.6em; color:white; background-color:#00000066;">[Sample Message]</div>';
-    const usernameTest = `${sampleTag}${username}`;
+    const displayNameTest = `${sampleTag}${displayName}`;
 
     const themeClassList = userRoles.map(s => `role-${s}`);
 
-    const userIdTest = `TEST_${username}`;
+    const userIdTest = `TEST_${sysName || displayName}`;
 
     const msgIdCounter = await getNextMsgidCounter();
     const messageIdTest = `TEST_msg${String(msgIdCounter).padStart(10, '0')}`;
@@ -168,18 +163,19 @@ async function addTestMessage(username, message, userRoles, themeOrchestrator) {
 
     const userInlineStyles = themeOrchestrator.getUserStyles(userRoles, randomUserColor);
 
-    addChatMessage(usernameTest, message, themeClassList, userInlineStyles, userIdTest, messageIdTest);
+    addChatMessage(displayNameTest, sysName, message, themeClassList, userInlineStyles, userIdTest, messageIdTest);
 }
 
 /**
-* @param {string} username
+* @param {string} displayName
+* @param {string} sysName
 * @param {string} message
 * @param {string[]} themeCssClassList
 * @param {Array<{ cssProp: string, cssValue: string }>} userInlineStyleList
 * @param {string} userId
 * @param {string} messageId
 */
-function addChatMessage(username, message, themeCssClassList, userInlineStyleList, userId, messageId) {
+function addChatMessage(displayName, sysName, message, themeCssClassList, userInlineStyleList, userId, messageId) {
     const themeCssClasses = themeCssClassList.map(s => ` ${s}`)
                                              .join('');
     
@@ -190,7 +186,12 @@ function addChatMessage(username, message, themeCssClassList, userInlineStyleLis
         styleAttr = `style="${userInlineStyles}"`;
     }
 
-    let htmlBlock = `
+    let username = displayName;
+    if (sysName && displayName.toLowerCase() !== sysName.toLowerCase()) {
+            username += ` <span class="sys-name">(${sysName})</span>`;
+    }
+
+    const htmlBlock = `
     <li class="chat-entry${themeCssClasses}" ${styleAttr} data-userid="${userId}" data-messageid="${messageId}">
         <div class="user-panel">
             <span class="username">${username}</span>
@@ -230,7 +231,7 @@ function removeSingleMessage(messageId) {
 }
 
 /**
-* @param {any} userId
+* @param {string} userId
 * @returns {number}
 */
 function removeAllMessagesFromUser(userId) {
@@ -253,7 +254,9 @@ function removeAllMessagesFromUser(userId) {
 
 
 
+//-----------------------------------------------------------------------
 // Utility functions
+//-----------------------------------------------------------------------
 /**
 * @param {ThemeOrchestrator} themeOrchestrator
 * @param {string} blockId
@@ -296,14 +299,13 @@ function getUserRoles(eventData, botList) {
     if (eventData.badges.some(b => b.type === 'broadcaster')) {
         roles.push('broadcaster');
     }
-    if (eventData.badges.some(b => b.type === 'moderator' || b.type === 'supermoderator')) {
+    if (eventData.badges.some(b => b.type === 'moderator' || b.type === 'lead_moderator')) {
         roles.push('moderator');
     }
     if (eventData.badges.some(b => b.type === 'vip')) {
         roles.push('vip');
     }
-    //TODO:  also check for chatbot badge
-    if (stringInList(eventData.displayName, botList)) {
+    if (eventData.badges.some(b => b.type === 'bot-badge') || stringInList(eventData.displayName, botList)) {
         roles.push('bot');
     }
 
@@ -346,7 +348,9 @@ function generateRandomHexCode(length) {
 
 
 
+//-----------------------------------------------------------------------
 // Utility classes
+//-----------------------------------------------------------------------
 class ThemeOrchestrator {
     /** @type {string} */
     #userGlyphCssProp = '--user-glyph-visible';
@@ -357,7 +361,7 @@ class ThemeOrchestrator {
         ugbc: Object.freeze({ cssProp: '--user-glyph-base-color', BITFLAG: 1 << 2 }),
         ugcc: Object.freeze({ cssProp: '--user-glyph-cap-color',  BITFLAG: 1 << 3 }),
         mpc:  Object.freeze({ cssProp: '--message-panel-color',   BITFLAG: 1 << 4 }),
-        mgc:  Object.freeze({ cssProp: '--message-glyph-color',   BITFLAG: 1 << 5 }),
+        mgc:  Object.freeze({ cssProp: '--message-glyph-color',   BITFLAG: 1 << 5 })
     });
 
     /** @type {SeRecord} */
@@ -509,7 +513,7 @@ class ThemeOrchestrator {
     /**
     * @param {string[]} userRoles
     * @param {string} userColor
-    * @returns {Array<{cssProp: string;cssValue: string;}>}
+    * @returns {Array<{ cssProp: string, cssValue: string }>}
     */
     getUserStyles(userRoles, userColor) {
         const allTargets = Object.entries(this.#fieldData).map(([k,v]) => ({ fieldName: k,
@@ -562,5 +566,105 @@ class ThemeOrchestrator {
         }
 
         return result;
+    }
+}
+
+class SampleMessagePool {
+    /** @type {Readonly<Record<string, Readonly<{ displayName: string, sysName: string, userRoles: string[] }>>>} */
+    static #usersMap;
+    /** @type {Readonly<Record<string, Readonly<{ text: string, messageUsers: string[] }>>>} */
+    static #messageMap;
+
+    static {
+        this.#usersMap = Object.freeze({
+            'broadcaster': Object.freeze({ displayName: 'Broadcaster', sysName: null,               userRoles: ['broadcaster'] }),
+            'mod+sub1':    Object.freeze({ displayName: 'Moderator', sysName: null,                 userRoles: ['moderator'] }),
+            'mod1':        Object.freeze({ displayName: 'OverNineThousand', sysName: null,          userRoles: ['moderator'] }),
+            'vip+sub1':    Object.freeze({ displayName: 'UnlimitedUserWorks', sysName: null,        userRoles: ['vip'] }),
+            'vip1':        Object.freeze({ displayName: 'Klaudia', sysName: null,                   userRoles: ['vip'] }),
+            'sub1':        Object.freeze({ displayName: 'JoeKing', sysName: null,                   userRoles: [] }),
+            'sub_t2':      Object.freeze({ displayName: 'UnnecessarilyLongUserName', sysName: null, userRoles: [] }),
+            'sub_t3':      Object.freeze({ displayName: 'CrackedKorn', sysName: null,               userRoles: [] }),
+            'user1':       Object.freeze({ displayName: 'NotACat', sysName: null,                   userRoles: [] }),
+            'user2':       Object.freeze({ displayName: 'すごい', sysName: 'userwithlocalizedname',  userRoles: [] }),
+            'user3':       Object.freeze({ displayName: 'NumberRhyme619', sysName: null,            userRoles: [] }),
+            'bot1':        Object.freeze({ displayName: 'StreamElements', sysName: null,            userRoles: ['moderator', 'bot'] }),
+            'bot2':        Object.freeze({ displayName: 'Sery_Bot', sysName: null,                  userRoles: ['moderator', 'bot'] })
+        });
+        this.#messageMap = Object.freeze({
+            'welcome': Object.freeze({
+                text: 'Welcome to the stream!',
+                messageUsers: ['broadcaster']
+            }),
+            'listen': Object.freeze({
+                text: '<img alt="MercyWing1" src="https://static-cdn.jtvnw.net/emoticons/v2/1003187/default/dark/2.0#e=0" class="emote"/>⚪<img alt="MercyWing2" src="https://static-cdn.jtvnw.net/emoticons/v2/1003189/default/dark/2.0#e=0" class="emote"/> Hey! Listen!',
+                messageUsers: ['mod+sub1', 'mod1', 'user3']
+            }),
+            'pylons': Object.freeze({
+                text: 'You must construct additional pylons!',
+                messageUsers: ['mod+sub1', 'mod1', 'vip+sub1', 'sub1', 'sub_t2', 'sub_t3', 'user1', 'user2', 'user3']
+            }),
+            'learn': Object.freeze({
+                text: 'Yes, please! We want to learn more from you, as a fellow fighting woman!',
+                messageUsers: ['vip1']
+            }),
+            'kappa': Object.freeze({
+                text: '<img alt="Kappa" src="https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/2.0#e=0" class="emote"/>',
+                messageUsers: ['vip+sub1', 'sub1', 'sub_t2', 'sub_t3', 'user1', 'user2', 'user3']
+            }),
+            'table': Object.freeze({
+                text: '(╯°□°)╯︵ ┻━┻',
+                messageUsers: ['vip+sub1', 'sub1', 'sub_t2', 'sub_t3', 'user1', 'user2', 'user3']
+            }),
+            'lipsum': Object.freeze({
+                text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                messageUsers: ['user1', 'user2']
+            }),
+            'lurk-cmd': Object.freeze({
+                text: '!lurk',
+                messageUsers: ['mod+sub1', 'mod1', 'vip+sub1', 'sub1', 'sub_t2', 'sub_t3', 'user1', 'user2', 'user3']
+            }),
+            'so-cmd': Object.freeze({
+                text: '!so KeeperOfTheCool',
+                messageUsers: ['broadcaster', 'mod+sub1', 'mod1']
+            }),
+            'so-msg': Object.freeze({
+                text: 'Check out KeeperOfTheCool, they were streaming [Art] at https://twitch.tv/keeperofthecool',
+                messageUsers: ['bot1']
+            }),
+            'ads': Object.freeze({
+                text: 'A 3 minute ad break is starting! Thank you for sticking with us through this break! <img alt="seryboDance" src="https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6b30e6913df444a18638bd61781e7c6f/default/dark/2.0#e=0" class="emote"/> Ads help support my content. Consider subscribing to remove ads and support the stream!',
+                messageUsers: ['bot2']
+            })
+        });
+    }
+
+    /**
+    * @param {string} role
+    * @returns {{ displayName: string, sysName: string, message: string }}
+    */
+    static getMessage(role) {
+        // Pick a user which matches the specified role
+        const userMatches_kvp = Object.entries(SampleMessagePool.#usersMap)
+                                                       // null/blank:  Matches users with no assigned roles
+                                    .filter(([k,v]) => !role               ? v.userRoles.length === 0
+                                                       // *:  Matches all users
+                                                     : role === '*'        ? true
+                                                       // role+:  Matches users with a matching assigned role (even if the user has other roles which don't match)
+                                                     : role.endsWith('+')  ? (v.userRoles.includes(role.slice(0, -1)))
+                                                       // role:  Matches users with the singular assigned role
+                                                     : (v.userRoles.length === 1 && v.userRoles[0] === role));
+        console.assert(userMatches_kvp.length > 0, `%cSampleMessagePool:getMessage()%c No users found for role ${role}`, 'font-weight:bold;', '');
+        const selectedUserIndex = Math.floor(Math.random() * userMatches_kvp.length);
+        const selectedUser = { _matchKey: userMatches_kvp[selectedUserIndex][0], ...userMatches_kvp[selectedUserIndex][1] };
+        
+        // Pick a message which matches the specified user
+        const messageMatches_kvp = Object.entries(SampleMessagePool.#messageMap)
+                                       .filter(([k,v]) => v.messageUsers.includes(selectedUser._matchKey));
+        console.assert(messageMatches_kvp.length > 0, `%cSampleMessagePool:getMessage()%c No messages found for user ${selectedUser._matchKey}`, 'font-weight:bold;', '');
+        const selectedMessageIndex = Math.floor(Math.random() * messageMatches_kvp.length);
+        const selectedMessage = { _matchKey: messageMatches_kvp[selectedMessageIndex][0], ...messageMatches_kvp[selectedMessageIndex][1] };
+
+        return { displayName: selectedUser.displayName, sysName: selectedUser.sysName, message: selectedMessage.text };
     }
 }
