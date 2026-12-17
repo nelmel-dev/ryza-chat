@@ -5,14 +5,15 @@ Creating a Twitch-integrated chat overlay which is stylized after the dialog box
 ![Reference screenshot from the Atelier Ryza game](screenshots/reference.png)
 
 ## Progress:
-Updated display/styling for localized usernames and cleaned up codebase
-- **css:**  Added top fade to the twitch-chat container
-- **css/js:**  Added check for localized names and updated output to display both names
-- **js:**  Corrected Lead Moderator badge check in getUserRoles()
-- **js:**  Updated bot check in getUserRoles() to also check if the user has the Chat Bot badge
-- **js:**  Refactored sample message logic into a dedicated SampleMessagePool static class
+Added user's badges to chat output\
+![Chat messages with user badges](screenshots/ryza-0.14-scrreenshot01.png)
 
-![Updated output for localized usernames](screenshots/ryza-0.13-scrreenshot01.png)
+Config options for badge positioning\
+![Badge config options](screenshots/ryza-0.14-scrreenshot02.png)
+
+Additional changes:
+- Updated widget event-handling to also handle the clear chat event
+- Moved **[Sample Message]** banner to the bottom of chat messages
 
 ## JSFiddle:
-[ryza-chat 0.13](https://jsfiddle.net/nelmel_dev/7pruvnta/)
+[ryza-chat 0.14](https://jsfiddle.net/nelmel_dev/vts5yoke/)

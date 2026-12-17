@@ -4,7 +4,7 @@
   "SE_default_upc_custom": "#783830",
   "SE_default_utc_option": "custom",
   "SE_default_utc_custom": "#ffffff",
-  "SE_default_ug_display_option": false,
+  "SE_default_ug_display_option": "false",
   "SE_default_ugbc_option": "custom",
   "SE_default_ugbc_custom": "#c9a264",
   "SE_default_ugcc_option": "inherit",
@@ -65,6 +65,8 @@
   "SE_bot_mpc_custom": "#0000ff",
   "SE_bot_mgc_option": "custom",
   "SE_bot_mgc_custom": "#000088",
+  "SE_primary_badge_option": "broad,mod,vip",
+  "SE_secondary_badge_placement_option": "user-bottom-right",
   "SE_botList": "",
   "SE_ignoreList": ""
 }

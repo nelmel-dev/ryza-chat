@@ -20,6 +20,9 @@
 }
 
 .chat-entry {
+    /* Constrain positioning of named anchors to the containing chat-entry block */
+    anchor-scope: all;
+
     /* Default values for all themeable items: */
     /* These can be overridden in the role classes or directly on the individual html elements with the .chat-entry class */
     /* StreamElements Note: The below colors values are the neutral fallback values - the actual default colors are dynamically */
@@ -31,6 +34,10 @@
     --user-glyph-cap-color: var(--user-glyph-base-color);
     --message-panel-color: #ffffff;
     --message-glyph-color: #aaaaaa;
+
+    /* Layout options for the user's secondary badges: */
+    /* Choices:  user-top-left, user-top-right, user-bottom-left, user-bottom-right, message-top-left, message-top-right */
+    --secondary-badge-position: {{SE_secondary_badge_placement_option}};
 
     /* Other global settings: */
     --g_user-min-width: 7em;
@@ -56,9 +63,11 @@
     position: relative;
     z-index: 3;
 
+    anchor-name: --user-box;
+
     /* Panel size / positioning: */
-    --_user-padding-left: 0.8em;
-    margin-left: 0.2em;
+    --_user-padding-left: 0.9em;
+    margin-left: 0.3em;
     padding-left: var(--_user-padding-left);
     padding-right: 1em;
     min-width: var(--g_user-min-width);
@@ -98,11 +107,9 @@
         inset 0 0.04em 0.04em 0.11em var(--_user-panel-color-clamp),
         inset 0 0.02em 0.02em 0.10em rgb(255 255 255 / 50%),
         inset 0 0.04em 0.0em  0.16em rgb(0 0 0 / 50%);
-}
-/* Custom styling which is applied when --user-glyph-visible: true */
-@container style(--user-glyph-visible: true) {
-    /* Reposition panel content to make room for the user glyph */
-    .chat-entry .user-panel {
+
+    /* Custom styling which is applied when --user-glyph-visible: true */
+    @container style(--user-glyph-visible: true) {
         /* Shared measurements for sizing/positioning of the below ::before and ::after pseudo-elements: */
         --_user-glyph-size: 3.55em;
         --_user_glyph-repeat: no-repeat;
@@ -111,82 +118,84 @@
         --_user_glyph-right: 0;
         --_user_glyph-bottom: -1em;
 
-        /* Panel overrides for size / positioning: */
+        /* Reposition panel content to make room for the user glyph: */
         --_user-glyph-offset: calc(1em + var(--_user_glyph-left));
         padding-left: calc(var(--_user-padding-left) + var(--_user-glyph-offset));
         min-width: calc(var(--g_user-min-width) - var(--_user-glyph-offset));
-    }
-    /* Add user glyph base */
-    .chat-entry .user-panel::before {
-        content: "";
-        position: absolute;
-        z-index: 4;
 
-        /* Glyph positioning: */
-        top: var(--_user_glyph-top);
-        left: var(--_user_glyph-left);
-        right: var(--_user_glyph-right);
-        bottom: var(--_user_glyph-bottom);
+        /* Add user glyph base */
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: 4;
 
-        /* Set glyph color: */
-        /* Clamp --user-glyph-base-color brightness between 60% and 90%, and max chroma to 0.15 (~37% saturation)  */
-        --_user-glyph-base-color-clamp: oklch( from var(--user-glyph-base-color)  /* source color */
-                                               clamp(0.60, l, 0.90)               /* luminance/brightness adjustment */
-                                               clamp(0, c, 0.15)                  /* chroma/saturation adjustment */
-                                               h);                                /* hue adjustment */
+            /* Glyph positioning: */
+            top: var(--_user_glyph-top);
+            left: var(--_user_glyph-left);
+            right: var(--_user_glyph-right);
+            bottom: var(--_user_glyph-bottom);
 
-        /* Glyph mask: */
-        -webkit-mask:  url("../images/user-glyph-mask.svg");
-        mask: url("../images/user-glyph-mask.svg");
-        -webkit-mask-size: var(--_user-glyph-size);
-        mask-size: var(--_user-glyph-size);
-        -webkit-mask-repeat: var(--_user_glyph-repeat);
-        mask-repeat: var(--_user_glyph-repeat);
+            /* Set glyph color: */
+            /* Clamp --user-glyph-base-color brightness between 60% and 90%, and max chroma to 0.15 (~37% saturation)  */
+            --_user-glyph-base-color-clamp: oklch( from var(--user-glyph-base-color)  /* source color */
+                                                clamp(0.60, l, 0.90)               /* luminance/brightness adjustment */
+                                                clamp(0, c, 0.15)                  /* chroma/saturation adjustment */
+                                                h);                                /* hue adjustment */
 
-        /* Glyph shading: */
-        background-image:
-            /* user glyph shading */ url("../images/user-glyph-shading.svg"),
-            /* user glyph color */   linear-gradient(var(--_user-glyph-base-color-clamp));
-        background-size: var(--_user-glyph-size);
-        background-repeat: var(--_user_glyph-repeat);
+            /* Glyph mask: */
+            -webkit-mask:  url("../images/user-glyph-mask.svg");
+            mask: url("../images/user-glyph-mask.svg");
+            -webkit-mask-size: var(--_user-glyph-size);
+            mask-size: var(--_user-glyph-size);
+            -webkit-mask-repeat: var(--_user_glyph-repeat);
+            mask-repeat: var(--_user_glyph-repeat);
 
-        pointer-events: none;
-    }
-    /* Add user glyph cap */
-    .chat-entry .user-panel::after {
-        content: "";
-        position: absolute;
-        z-index: 4;
+            /* Glyph shading: */
+            background-image:
+                /* user glyph shading */ url("../images/user-glyph-shading.svg"),
+                /* user glyph color */   linear-gradient(var(--_user-glyph-base-color-clamp));
+            background-size: var(--_user-glyph-size);
+            background-repeat: var(--_user_glyph-repeat);
 
-        /* Glyph positioning: */
-        top: var(--_user_glyph-top);
-        left: var(--_user_glyph-left);
-        right: var(--_user_glyph-right);
-        bottom: var(--_user_glyph-bottom);
+            pointer-events: none;
+        }
 
-        /* Set glyph cap color: */
-        /* Clamp --user-glyph-cap-color brightness between 60% and 90%, and max chroma to 0.15 (~37% saturation)  */
-        --_user-glyph-cap-color-clamp: oklch( from var(--user-glyph-cap-color)  /* source color */
-                                              clamp(0.60, l, 0.90)              /* luminance/brightness adjustment */
-                                              clamp(0, c, 0.15)                 /* chroma/saturation adjustment */
-                                              h);                               /* hue adjustment */
+        /* Add user glyph cap */
+        &::after {
+            content: "";
+            position: absolute;
+            z-index: 4;
 
-        /* Glyph mask: */
-        -webkit-mask: url("../images/user-glyph-cap-mask.svg");
-        mask: url("../images/user-glyph-cap-mask.svg");
-        -webkit-mask-size: var(--_user-glyph-size);
-        mask-size: var(--_user-glyph-size);
-        -webkit-mask-repeat: var(--_user_glyph-repeat);
-        mask-repeat: var(--_user_glyph-repeat);
+            /* Glyph positioning: */
+            top: var(--_user_glyph-top);
+            left: var(--_user_glyph-left);
+            right: var(--_user_glyph-right);
+            bottom: var(--_user_glyph-bottom);
 
-        /* Glyph shading: */
-        background-image:
-            /* user glyph cap shading */ url("../images/user-glyph-cap-shading.svg"),
-            /* user glyph cap color */   linear-gradient(var(--_user-glyph-cap-color-clamp));
-        background-size: var(--_user-glyph-size);
-        background-repeat: var(--_user_glyph-repeat);
+            /* Set glyph cap color: */
+            /* Clamp --user-glyph-cap-color brightness between 60% and 90%, and max chroma to 0.15 (~37% saturation)  */
+            --_user-glyph-cap-color-clamp: oklch( from var(--user-glyph-cap-color)  /* source color */
+                                                clamp(0.60, l, 0.90)              /* luminance/brightness adjustment */
+                                                clamp(0, c, 0.15)                 /* chroma/saturation adjustment */
+                                                h);                               /* hue adjustment */
 
-        pointer-events: none;
+            /* Glyph mask: */
+            -webkit-mask: url("../images/user-glyph-cap-mask.svg");
+            mask: url("../images/user-glyph-cap-mask.svg");
+            -webkit-mask-size: var(--_user-glyph-size);
+            mask-size: var(--_user-glyph-size);
+            -webkit-mask-repeat: var(--_user_glyph-repeat);
+            mask-repeat: var(--_user_glyph-repeat);
+
+            /* Glyph shading: */
+            background-image:
+                /* user glyph cap shading */ url("../images/user-glyph-cap-shading.svg"),
+                /* user glyph cap color */   linear-gradient(var(--_user-glyph-cap-color-clamp));
+            background-size: var(--_user-glyph-size);
+            background-repeat: var(--_user_glyph-repeat);
+
+            pointer-events: none;
+        }
     }
 }
 
@@ -214,15 +223,132 @@
     font-weight: normal;
 }
 
+.chat-entry .user-panel { --_count-badge-primary: 0; --_count-badge-secondary: 0; --_prediction-active: false; }
+.chat-entry .username img.user-badge {
+    &:nth-child(1 of .badge-primary) { --_index-badge-primary: 0; }
+    &:nth-child(2 of .badge-primary) { --_index-badge-primary: 1; }
+    &:nth-child(3 of .badge-primary) { --_index-badge-primary: 2; }
+    &:nth-child(4 of .badge-primary) { --_index-badge-primary: 3; }
+    &:nth-child(5 of .badge-primary) { --_index-badge-primary: 4; }
+    &:nth-child(6 of .badge-primary) { --_index-badge-primary: 5; }
+    .chat-entry .user-panel:has(&:nth-child(1 of .badge-primary)) { --_count-badge-primary: 1; }
+    .chat-entry .user-panel:has(&:nth-child(2 of .badge-primary)) { --_count-badge-primary: 2; }
+    .chat-entry .user-panel:has(&:nth-child(3 of .badge-primary)) { --_count-badge-primary: 3; }
+    .chat-entry .user-panel:has(&:nth-child(4 of .badge-primary)) { --_count-badge-primary: 4; }
+    .chat-entry .user-panel:has(&:nth-child(5 of .badge-primary)) { --_count-badge-primary: 5; }
+    .chat-entry .user-panel:has(&:nth-child(6 of .badge-primary)) { --_count-badge-primary: 6; }
+    &:nth-child(1 of :not(.badge-primary, .badge-prediction)) { --_index-badge-secondary: 0; }
+    &:nth-child(2 of :not(.badge-primary, .badge-prediction)) { --_index-badge-secondary: 1; }
+    &:nth-child(3 of :not(.badge-primary, .badge-prediction)) { --_index-badge-secondary: 2; }
+    &:nth-child(4 of :not(.badge-primary, .badge-prediction)) { --_index-badge-secondary: 3; }
+    &:nth-child(5 of :not(.badge-primary, .badge-prediction)) { --_index-badge-secondary: 4; }
+    &:nth-child(6 of :not(.badge-primary, .badge-prediction)) { --_index-badge-secondary: 5; }
+    .chat-entry .user-panel:has(&:nth-child(1 of :not(.badge-primary, .badge-prediction))) { --_count-badge-secondary: 1; }
+    .chat-entry .user-panel:has(&:nth-child(2 of :not(.badge-primary, .badge-prediction))) { --_count-badge-secondary: 2; }
+    .chat-entry .user-panel:has(&:nth-child(3 of :not(.badge-primary, .badge-prediction))) { --_count-badge-secondary: 3; }
+    .chat-entry .user-panel:has(&:nth-child(4 of :not(.badge-primary, .badge-prediction))) { --_count-badge-secondary: 4; }
+    .chat-entry .user-panel:has(&:nth-child(5 of :not(.badge-primary, .badge-prediction))) { --_count-badge-secondary: 5; }
+    .chat-entry .user-panel:has(&:nth-child(6 of :not(.badge-primary, .badge-prediction))) { --_count-badge-secondary: 6; }
+    .chat-entry .user-panel:has(&.badge-prediction) { --_prediction-active: true; }
+
+    height: 1lh;
+    filter: drop-shadow(0 0 0.1em black);
+
+    /* Primary badges */
+    &.badge-primary {
+        height: 0.9lh;
+        vertical-align: -0.1em;
+        padding-right: 0.2em;
+    }
+
+    /* Secondary badges */
+    &:not(.badge-primary, .badge-prediction) {
+        position: absolute;
+        display: block;
+        height: 0.9em;
+
+        /* Placement at top-left of user panel */
+        @container style(--secondary-badge-position: user-top-left) {
+            bottom: 1.5em;
+            left: calc(1.2em + var(--_index-badge-secondary) * 1.2em);
+            @container style(--user-glyph-visible: true) {
+                left: calc(1.2em + var(--_user-glyph-offset) + var(--_index-badge-secondary) * 1.2em);
+            }
+        }
+
+        /* Placement at top-right of user panel */
+        @container style(--secondary-badge-position: user-top-right) {
+            bottom: 1.5em;
+            right: calc(var(--_count-badge-secondary) * 1.2em - var(--_index-badge-secondary) * 1.2em);
+        }
+
+        /* Placement at bottom-left of user panel */
+        @container style(--secondary-badge-position: user-bottom-left) {
+            bottom: -0.5em;
+            left: calc(1.9em + var(--_index-badge-secondary) * 1.2em);
+            @container style(--user-glyph-visible: true) {
+                left: calc(3.8em + var(--_index-badge-secondary) * 1.2em);
+            }
+        }
+
+        /* Placement at bottom-right of user panel */
+        /* (using a negative match so that an invalid/missing --secondary-badge-position will also default to this option) */
+        @container not style(--secondary-badge-position: user-top-left) {
+        @container not style(--secondary-badge-position: user-top-right) {
+        @container not style(--secondary-badge-position: user-bottom-left) {
+        @container not style(--secondary-badge-position: message-top-left) {
+        @container not style(--secondary-badge-position: message-top-right) {
+            bottom: -0.5em;
+            right: calc(var(--_count-badge-secondary) * 1.2em - var(--_index-badge-secondary) * 1.2em);
+        }}}}}
+
+        /* Placement at top-left of message panel */
+        @container style(--secondary-badge-position: message-top-left) {
+            position-anchor: --user-box;
+            position: fixed;
+            height: 1.2em;
+            top: calc(anchor(top) + 0.4em);
+            left: calc(anchor(right) + var(--_index-badge-secondary) * 1.6em + 0.4em);
+        }
+
+        /* Placement at top-right of message panel */
+        @container style(--secondary-badge-position: message-top-right) {
+            position-anchor: --message-box;
+            position: fixed;
+            height: 1.2em;
+            top: calc(anchor(top) - 0.4em);
+            right: calc(var(--_count-badge-secondary) * 1.6em - var(--_index-badge-secondary) * 1.6em + 0.5em);
+            @container style(--_prediction-active: true) {
+                right: calc(var(--_count-badge-secondary) * 1.6em - var(--_index-badge-secondary) * 1.6em + 1.7em);
+            }
+        }
+
+        opacity: 90%;
+    }
+
+    /* Prediction badge */
+    &.badge-prediction {
+        position-anchor: --message-box;
+        position: fixed;
+        display: block;
+        height: 1.6em;
+        top: calc(anchor(top) - 0.5em);
+        right: calc(anchor(right) + 0.2em);
+        opacity: 80%;
+    }
+}
+
 .chat-entry .message-panel {
     display: block;
     position: relative;
     z-index: 1;
 
+    anchor-name: --message-box;
+
     /* Panel vertical measurements: */
     /* (see .chat-entry for horizontal measurements) */
     --_p-underlap-top: 1em;
-    --_p-padding-top: 0.4em;
+    --_p-padding-top: 0.6em;
     --_p-padding-bottom: 0.75em;
 
     /* Mask measurements: */
@@ -457,4 +583,22 @@
 .chat-entry .message-text img.emote {
     height: 1lh;
     vertical-align: top;
+}
+
+.chat-entry .footer-text {
+    position: absolute;
+    z-index: 3;
+
+    /* Text positioning: */
+    margin-left: 10.5em;
+    margin-top: -0.6em;
+
+    /* Text formatting: */
+    color: white;
+    background-color: #00000066;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    font-size: 0.6em;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
 }

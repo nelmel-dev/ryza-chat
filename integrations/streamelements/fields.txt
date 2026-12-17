@@ -14,7 +14,7 @@
   },
   "SE_default_upc_option": {
     "type": "dropdown",
-    "label": "User Panel Color:",
+    "label": "👤 User Panel Color:",
     "options": {
       "custom": "Custom Color  (from below color picker)",
       "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
@@ -29,7 +29,7 @@
   },
   "SE_default_utc_option": {
     "type": "dropdown",
-    "label": "User Text Color:",
+    "label": "👤 User Text Color:",
     "options": {
       "custom": "Custom Color  (from below color picker)",
       "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
@@ -43,14 +43,18 @@
     "group": "Default Theme"
   },
   "SE_default_ug_display_option": {
-    "type": "checkbox",
-    "label": "Display User Glyph?",
+    "type": "dropdown",
+    "label": "Display 👤 User Glyph?",
+    "options": {
+      "true": "Yes",
+      "false": "No"
+    },
     "value": "false",
     "group": "Default Theme"
   },
   "SE_default_ugbc_option": {
     "type": "dropdown",
-    "label": "User Glyph Base Color:",
+    "label": "👤 User Glyph Base Color:",
     "options": {
       "custom": "Custom Color  (from below color picker)",
       "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
@@ -65,7 +69,7 @@
   },
   "SE_default_ugcc_option": {
     "type": "dropdown",
-    "label": "User Glyph-Cap Color:",
+    "label": "👤 User Glyph-Cap Color:",
     "options": {
       "inherit": "Inherit color from User Glyph Base",
       "custom": "Custom Color  (from below color picker)",
@@ -81,7 +85,7 @@
   },
   "SE_default_mpc_option": {
     "type": "dropdown",
-    "label": "Message Panel Color:",
+    "label": "🟪 Message Panel Color:",
     "options": {
       "custom": "Custom Color  (from below color picker)",
       "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
@@ -96,7 +100,7 @@
   },
   "SE_default_mgc_option": {
     "type": "dropdown",
-    "label": "Message Glyph Color:",
+    "label": "🟪 Message Glyph Color:",
     "options": {
       "custom": "Custom Color  (from below color picker)",
       "user": "User's Color  (if user color is unassigned, defaults to color from below color picker)"
@@ -116,7 +120,7 @@
   },
   "SE_broadcaster_upc_option": {
     "type": "dropdown",
-    "label": "User Panel Color:",
+    "label": "👤 User Panel Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -133,7 +137,7 @@
   },
   "SE_broadcaster_utc_option": {
     "type": "dropdown",
-    "label": "User Text Color:",
+    "label": "👤 User Text Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -150,7 +154,7 @@
   },
   "SE_broadcaster_ug_display_option": {
     "type": "dropdown",
-    "label": "Display User Glyph?",
+    "label": "Display 👤 User Glyph?",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "true": "Yes",
@@ -161,7 +165,7 @@
   },
   "SE_broadcaster_ugbc_option": {
     "type": "dropdown",
-    "label": "User Glyph Base Color:",
+    "label": "👤 User Glyph Base Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -178,7 +182,7 @@
   },
   "SE_broadcaster_ugcc_option": {
     "type": "dropdown",
-    "label": "User Glyph-Cap Color:",
+    "label": "👤 User Glyph-Cap Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "inherit": "Inherit color from User Glyph Base",
@@ -196,7 +200,7 @@
   },
   "SE_broadcaster_mpc_option": {
     "type": "dropdown",
-    "label": "Message Panel Color:",
+    "label": "🟪 Message Panel Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -213,7 +217,7 @@
   },
   "SE_broadcaster_mgc_option": {
     "type": "dropdown",
-    "label": "Message Glyph Color:",
+    "label": "🟪 Message Glyph Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -235,7 +239,7 @@
   },
   "SE_moderator_upc_option": {
     "type": "dropdown",
-    "label": "User Panel Color:",
+    "label": "👤 User Panel Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -252,7 +256,7 @@
   },
   "SE_moderator_utc_option": {
     "type": "dropdown",
-    "label": "User Text Color:",
+    "label": "👤 User Text Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -269,7 +273,7 @@
   },
   "SE_moderator_ug_display_option": {
     "type": "dropdown",
-    "label": "Display User Glyph?",
+    "label": "Display 👤 User Glyph?",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "true": "Yes",
@@ -280,7 +284,7 @@
   },
   "SE_moderator_ugbc_option": {
     "type": "dropdown",
-    "label": "User Glyph Base Color:",
+    "label": "👤 User Glyph Base Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -297,7 +301,7 @@
   },
   "SE_moderator_ugcc_option": {
     "type": "dropdown",
-    "label": "User Glyph-Cap Color:",
+    "label": "👤 User Glyph-Cap Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "inherit": "Inherit color from User Glyph Base",
@@ -315,7 +319,7 @@
   },
   "SE_moderator_mpc_option": {
     "type": "dropdown",
-    "label": "Message Panel Color:",
+    "label": "🟪 Message Panel Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -332,7 +336,7 @@
   },
   "SE_moderator_mgc_option": {
     "type": "dropdown",
-    "label": "Message Glyph Color:",
+    "label": "🟪 Message Glyph Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -354,7 +358,7 @@
   },
   "SE_vip_upc_option": {
     "type": "dropdown",
-    "label": "User Panel Color:",
+    "label": "👤 User Panel Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -371,7 +375,7 @@
   },
   "SE_vip_utc_option": {
     "type": "dropdown",
-    "label": "User Text Color:",
+    "label": "👤 User Text Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -388,7 +392,7 @@
   },
   "SE_vip_ug_display_option": {
     "type": "dropdown",
-    "label": "Display User Glyph?",
+    "label": "Display 👤 User Glyph?",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "true": "Yes",
@@ -399,7 +403,7 @@
   },
   "SE_vip_ugbc_option": {
     "type": "dropdown",
-    "label": "User Glyph Base Color:",
+    "label": "👤 User Glyph Base Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -416,7 +420,7 @@
   },
   "SE_vip_ugcc_option": {
     "type": "dropdown",
-    "label": "User Glyph-Cap Color:",
+    "label": "👤 User Glyph-Cap Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "inherit": "Inherit color from User Glyph Base",
@@ -434,7 +438,7 @@
   },
   "SE_vip_mpc_option": {
     "type": "dropdown",
-    "label": "Message Panel Color:",
+    "label": "🟪 Message Panel Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -451,7 +455,7 @@
   },
   "SE_vip_mgc_option": {
     "type": "dropdown",
-    "label": "Message Glyph Color:",
+    "label": "🟪 Message Glyph Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -473,7 +477,7 @@
   },
   "SE_bot_upc_option": {
     "type": "dropdown",
-    "label": "User Panel Color:",
+    "label": "👤 User Panel Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -490,7 +494,7 @@
   },
   "SE_bot_utc_option": {
     "type": "dropdown",
-    "label": "User Text Color:",
+    "label": "👤 User Text Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -507,7 +511,7 @@
   },
   "SE_bot_ug_display_option": {
     "type": "dropdown",
-    "label": "Display User Glyph?",
+    "label": "Display 👤 User Glyph?",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "true": "Yes",
@@ -518,7 +522,7 @@
   },
   "SE_bot_ugbc_option": {
     "type": "dropdown",
-    "label": "User Glyph Base Color:",
+    "label": "👤 User Glyph Base Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -535,7 +539,7 @@
   },
   "SE_bot_ugcc_option": {
     "type": "dropdown",
-    "label": "User Glyph-Cap Color:",
+    "label": "👤 User Glyph-Cap Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "inherit": "Inherit color from User Glyph Base",
@@ -553,7 +557,7 @@
   },
   "SE_bot_mpc_option": {
     "type": "dropdown",
-    "label": "Message Panel Color:",
+    "label": "🟪 Message Panel Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -570,7 +574,7 @@
   },
   "SE_bot_mgc_option": {
     "type": "dropdown",
-    "label": "Message Glyph Color:",
+    "label": "🟪 Message Glyph Color:",
     "options": {
       "default": "--no change--  (reuse option from default theme)",
       "custom": "Custom Color  (from below color picker)",
@@ -584,6 +588,37 @@
     "type": "colorpicker",
     "value": "#000088",
     "group": "Overrides -> Bot Theme"
+  },
+  "SE_primary_badge_option": {
+    "type": "dropdown",
+    "label": "Primary badges:",
+    "options": {
+      "-": "None",
+      "broad,mod,vip": "+ Privileged (Broadcaster, Mod, VIP)",
+      "broad,mod,vip,sub,bot": "+ Privileged (Broadcaster, Mod, VIP) & Subscriber/Bot",
+      "*": "+ All"
+    },
+    "value": "broad,mod,vip",
+    "group": "✨ Badges"
+  },
+  "SE_secondary_badge_placement_option": {
+    "type": "dropdown",
+    "label": "Placement of secondary badges:",
+    "options": {
+      "user-top-left": "👤 User Panel  --  ↖️ top-left",
+      "user-top-right": "👤 User Panel  --  ↗️ top-right",
+      "user-bottom-left": "👤 User Panel  --  ↙️ bottom-left",
+      "user-bottom-right": "👤 User Panel  --  ↘️ bottom-right",
+      "message-top-left": "🟪 Message Panel  --  ↖️ top-left",
+      "message-top-right": "🟪 Message Panel  --  ↗️ top-right"
+    },
+    "value": "user-bottom-right",
+    "group": "✨ Badges"
+  },
+  "SE_prediction_badge_note": {
+    "type": "hidden",
+    "label": "Active prediction badges are always placed in the top-right corner of the Message Panel.",
+    "group": "✨ Badges"
   },
   "SE_botList": {
     "type": "text",
