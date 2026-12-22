@@ -1,5 +1,5 @@
 {
-  "SE_fontSize": 14,
+  "SE_fontSize": 18,
   "SE_default_upc_option": "user",
   "SE_default_upc_custom": "#783830",
   "SE_default_utc_option": "custom",
@@ -67,6 +67,13 @@
   "SE_bot_mgc_custom": "#000088",
   "SE_primary_badge_option": "broad,mod,vip",
   "SE_secondary_badge_placement_option": "user-bottom-right",
+  "SE_emotesTwitch_option": true,
+  "SE_emotesBTTV_option": true,
+  "SE_emotesFFZ_option": true,
+  "SE_emotes7TV_option": true,
+  "SE_emotesCheer_option": true,
+  "SE_commands_option": true,
+  "SE_links_option": true,
   "SE_botList": "",
   "SE_ignoreList": ""
 }

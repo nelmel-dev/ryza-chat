@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sample output for Ryza-Chat Overlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
         .message-panel > img.user-badge {
@@ -15,10 +18,19 @@
     <ul class="twitch-chat">
         <li class="chat-entry role-broadcaster">
             <div class="user-panel">
-                <span class="username"><img alt=" " title="Broadcaster" src="https://static-cdn.jtvnw.net/badges/v1/5527c58c-fb7d-422d-b71b-f309dcb85cc1/3" class="user-badge badge-primary"/><img alt=" " title="Subscriber (Tier 3)" src="../images/samples-badge-sub-t3.png" class="user-badge flair-tier3"/>Broadcaster</span>
+                <span class="username"><img alt=" " title="Broadcaster" src="https://static-cdn.jtvnw.net/badges/v1/5527c58c-fb7d-422d-b71b-f309dcb85cc1/3" class="user-badge badge-primary"/><img alt=" " title="Subscriber" src="../images/samples-badge-sub-t3.png" class="user-badge flair-tier3"/>Broadcaster</span>
             </div>
             <div class="message-panel">
-                <span class="message-text">Welcome to the stream!</span>
+                <div class="message-content-box"><span class="message-text"><span class="tag-command-name">!so</span> <span class="tag-command-args">KeeperOfTheCool</span></span></div>
+            </div>
+            <footer class="footer-text"></footer>
+        </li>
+        <li class="chat-entry role-bot">
+            <div class="user-panel">
+                <span class="username"><img alt=" " title="Moderator" src="https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/3" class="user-badge badge-primary"/><img alt=" " title="Chat Bot" src="https://static-cdn.jtvnw.net/badges/v1/3ffa9565-c35b-4cad-800b-041e60659cf2/3" class="user-badge"/>StreamElements</span>
+            </div>
+            <div class="message-panel">
+                <div class="message-content-box"><span class="message-text">Check out KeeperOfTheCool, they were streaming [Art] at <span class="tag-link">https://twitch.tv/keeperofthecool</span></span></div>
             </div>
             <footer class="footer-text"></footer>
         </li>
@@ -27,25 +39,16 @@
                 <span class="username"><img alt=" " title="Moderator" src="https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/3" class="user-badge badge-primary"/><img alt=" " title="Founder" src="https://static-cdn.jtvnw.net/badges/v1/511b78a9-ab37-472f-9569-457753bbe7d3/3" class="user-badge"/><img alt=" " title="5 Gift Subs" src="https://static-cdn.jtvnw.net/badges/v1/ee113e59-c839-4472-969a-1e16d20f3962/3" class="user-badge"/>Moderator</span>
             </div>
             <div class="message-panel">
-                <span class="message-text"><img alt=" " title="MercyWing1" src="https://static-cdn.jtvnw.net/emoticons/v2/1003187/default/dark/2.0#e=0" class="emote"/>⚪<img alt=" " title="MercyWing2" src="https://static-cdn.jtvnw.net/emoticons/v2/1003189/default/dark/2.0#e=0" class="emote"/> Hey! Listen!</span>
+                <div class="message-content-box"><span class="message-text"><img alt=" " title="MercyWing1" src="https://static-cdn.jtvnw.net/emoticons/v2/1003187/default/dark/2.0#e=0" class="emote"/>⚪<img alt=" " title="MercyWing2" src="https://static-cdn.jtvnw.net/emoticons/v2/1003189/default/dark/2.0#e=0" class="emote"/> Hey! Listen!</span></div>
             </div>
             <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry role-bot">
-            <div class="user-panel">
-                <span class="username"><img alt=" " title="Moderator" src="https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/3" class="user-badge badge-primary"/><img alt=" " title="Chat Bot" src="https://static-cdn.jtvnw.net/badges/v1/3ffa9565-c35b-4cad-800b-041e60659cf2/3" class="user-badge"/>Sery_Bot</span>
-            </div>
-            <div class="message-panel">
-                <span class="message-text">A 3 minute ad break is starting! Thank you for sticking with us through this break! <img alt=" " title="seryboDance" src="https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6b30e6913df444a18638bd61781e7c6f/default/dark/2.0#e=0" class="emote"/> Ads help support my content. Consider subscribing to remove ads and support the stream!</span>
-            <footer class="footer-text"></footer>
-            </div>
-        </li>
-        <li class="chat-entry" style="--user-panel-color: #aa00ff;">
+        <li class="chat-entry message-highlight" style="--user-color: #aa00ff; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username"><img alt=" " title="Predicted Blue (1)" src="https://static-cdn.jtvnw.net/badges/v1/e33d8b46-f63b-4e67-996d-4a7dcec0ad33/3" class="user-badge badge-prediction"/><img alt=" " title="Turbo" src="https://static-cdn.jtvnw.net/badges/v1/bd444ec6-8f34-4bf9-91f4-af1e3428d80f/3" class="user-badge"/><img alt=" " title="Watching without audio" src="https://static-cdn.jtvnw.net/badges/v1/aef2cd08-f29b-45a1-8c12-d44d7fd5e6f0/3" class="user-badge"/><img alt=" " title="Pichu" src="https://static-cdn.jtvnw.net/badges/v1/20f214cf-36b0-4b42-8992-3b769bcb0461/3" class="user-badge"/>すごい <span class="sys-name">(userwithlocalizedname)</span></span>
             </div>
             <div class="message-panel">
-                <span class="message-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</span>
+                <div class="message-content-box"><span class="message-text">Notice me, Sempai!!</span></div>
             </div>
             <footer class="footer-text"></footer>
         </li>
@@ -54,12 +57,34 @@
                 <span class="username"><img alt=" " title="Predicted Pink (2)" src="https://static-cdn.jtvnw.net/badges/v1/4b76d5f2-91cc-4400-adf2-908a1e6cfd1e/3" class="user-badge badge-prediction"/><img alt=" " title="VIP" src="https://static-cdn.jtvnw.net/badges/v1/b817aba4-fad8-49e2-b88a-7cc744dfa6ec/3" class="user-badge badge-primary"/>Klaudia</span>
             </div>
             <div class="message-panel">
-                <span class="message-text">Yes, please! We want to learn more from you, as a fellow fighting woman!</span>
+                <div class="message-content-box"><span class="message-text">Yes, please! We want to learn more from you, as a fellow fighting woman!</span></div>
             </div>
             <footer class="footer-text"></footer>
         </li>
+        <!-- tagged (unconverted) emotes/cheers
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
+            <div class="user-panel">
+                <span class="username">Emote/Cheer tags:</span>
+            </div>
+            <div class="message-panel">
+                <div class="message-content-box"><span class="message-text"><span class="tag-emote emote-twitch">DoritosChip</span> <span class="tag-emote emote-bttv">KappaCool</span> <span class="tag-emote emote-ffz">ffzX</span> <span class="tag-emote emote-7tv">BibleThump</span> 🪫  Emote all the things!!<br/>GG! <span class="tag-cheer">Cheer100</span></span></div>
+            </div>
+            <footer class="footer-text"></footer>
+        </li>
+        -->
+        <!-- converted emotes/cheers
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
+            <div class="user-panel">
+                <span class="username">Emote/Cheer images:</span>
+            </div>
+            <div class="message-panel">
+                <div class="message-content-box"><span class="message-text"><img alt=" " title="DoritosChip" src="https://static-cdn.jtvnw.net/emoticons/v2/102242/static/dark/3.0" srcset="https://static-cdn.jtvnw.net/emoticons/v2/102242/static/dark/1.0 1x, https://static-cdn.jtvnw.net/emoticons/v2/102242/static/dark/2.0 2x, https://static-cdn.jtvnw.net/emoticons/v2/102242/static/dark/3.0 4x" class="emote emote-twitch"> <img alt=" " title="KappaCool" src="https://cdn.betterttv.net/emote/560577560874de34757d2dc0/3x" srcset="https://cdn.betterttv.net/emote/560577560874de34757d2dc0/1x 1x, https://cdn.betterttv.net/emote/560577560874de34757d2dc0/2x 2x, https://cdn.betterttv.net/emote/560577560874de34757d2dc0/3x 4x" class="emote emote-bttv"> <img alt=" " title="ffzX" src="https://cdn.frankerfacez.com/emote/720508/4" srcset="https://cdn.frankerfacez.com/emote/720508/1 1x, https://cdn.frankerfacez.com/emote/720508/2 2x, https://cdn.frankerfacez.com/emote/720508/4 4x" class="emote emote-ffz"> <img alt=" " title="BibleThump" src="https://cdn.7tv.app/emote/01J8NMZ2HG0005G1FWF2H9Y615/4x.webp" srcset="https://cdn.7tv.app/emote/01J8NMZ2HG0005G1FWF2H9Y615/1x.webp 1x, https://cdn.7tv.app/emote/01J8NMZ2HG0005G1FWF2H9Y615/2x.webp 2x, https://cdn.7tv.app/emote/01J8NMZ2HG0005G1FWF2H9Y615/4x.webp 4x" class="emote emote-7tv"> 🪫  Emote all the things!!<br/>GG! <img alt=" " title="Cheer100" src="https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/4.gif" srcset="https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/1.gif 1x, https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/2.gif 2x, https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/4.gif 4x" class="emote emote-cheer"></span></div>
+            </div>
+            <footer class="footer-text"></footer>
+        </li>        
+        -->
         <!-- badge samples  (styled images)
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="Broadcaster" src="https://static-cdn.jtvnw.net/badges/v1/5527c58c-fb7d-422d-b71b-f309dcb85cc1/3" class="user-badge"/>
@@ -72,8 +97,9 @@
             <div class="message-panel">
                 <span class="message-text">-admin-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="Predicted Blue (1)" src="https://static-cdn.jtvnw.net/badges/v1/e33d8b46-f63b-4e67-996d-4a7dcec0ad33/3" class="user-badge"/>
@@ -86,8 +112,9 @@
             <div class="message-panel">
                 <span class="message-text">-predictions-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="Chat Bot" src="https://static-cdn.jtvnw.net/badges/v1/3ffa9565-c35b-4cad-800b-041e60659cf2/3" class="user-badge"/>
@@ -100,8 +127,9 @@
             <div class="message-panel">
                 <span class="message-text">-bot/subscriber-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="Founder" src="https://static-cdn.jtvnw.net/badges/v1/511b78a9-ab37-472f-9569-457753bbe7d3/3" class="user-badge"/>
@@ -115,8 +143,9 @@
             <div class="message-panel">
                 <span class="message-text">-status-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="5 Gift Subs" src="https://static-cdn.jtvnw.net/badges/v1/ee113e59-c839-4472-969a-1e16d20f3962/3" class="user-badge"/>
@@ -129,8 +158,9 @@
             <div class="message-panel">
                 <span class="message-text">-gift subs-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="cheer 100" src="https://static-cdn.jtvnw.net/badges/v1/09d93036-e7ce-431c-9a9e-7044297133f2/3" class="user-badge"/>
@@ -143,8 +173,9 @@
             <div class="message-panel">
                 <span class="message-text">-bits-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="Clips Leader 1" src="https://static-cdn.jtvnw.net/badges/v1/12f70951-efea-48c2-b42b-d5e2ea0d71f7/3" class="user-badge"/>
@@ -156,8 +187,9 @@
             <div class="message-panel">
                 <span class="message-text">-clips/train-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="Listening only" src="https://static-cdn.jtvnw.net/badges/v1/199a0dba-58f3-494e-a7fc-1fa0a1001fb8/3" class="user-badge"/>
@@ -168,8 +200,9 @@
             <div class="message-panel">
                 <span class="message-text">-accessibility-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
-        <li class="chat-entry">
+        <li class="chat-entry" style="--user-color: #000000; --user-panel-color: var(--user-color);">
             <div class="user-panel">
                 <span class="username">
                     <img alt=" " title="Dragonwilds Prayer Icon" src="https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/3" class="user-badge"/>
@@ -181,6 +214,7 @@
             <div class="message-panel">
                 <span class="message-text">-gaming-</span>
             </div>
+            <footer class="footer-text"></footer>
         </li>
         -->
     </ul>

@@ -1,6 +1,6 @@
 .twitch-chat {
     /* Sizing/Positioning of the panels is specified in em units, which is relative to the current font size */
-    font-size: 14pt;
+    font-size: 18px;
 
     list-style: none;
     margin: 0;
@@ -32,6 +32,9 @@
     --user-glyph-cap-color: var(--user-glyph-base-color);
     --message-panel-color: #d3d0b2;
     --message-glyph-color: #c9a264;
+    /* Note: Though not listed above, this style sheet assumes an additional --user-color CSS variable to be conditionally available */
+    /*       as input for other style rules */
+    /*       This variable/value will be populated inline on the individual .chat-entry elements if the user has a chosen chat color */
 
     /* Layout options for the user's secondary badges: */
     /* Choices:  user-top-left, user-top-right, user-bottom-left, user-bottom-right, message-top-left, message-top-right */
@@ -207,9 +210,9 @@
 
     /* Text formatting: */
     color: var(--_user-text-color-clamp);
-    font-family: Calibri, Arial, sans-serif;
+    font-family: Arial, sans-serif;
     font-weight: bold;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
 
     /* Prevent foreign language symbols (kana/kanji/etc.) from expanding the line height */
     line-height: 1;
@@ -369,6 +372,7 @@
     padding-bottom: calc(var(--_p-padding-bottom) - var(--_m-bottom));
     border-bottom: var(--_m-bottom) solid transparent;
     min-width: var(--g_message-min-width);
+    min-height: 1em;
 
     /* Mask SVGs: */
     /* Note: By default, SVGs are scaled proportionally even when using disproportionate CSS sizing rules */
@@ -571,25 +575,69 @@
 
     /* Text formatting: */
     color: var(--_message-text-color-clamp);
-    font-family: Calibri, Arial, sans-serif;
+    font-family: Carlito, Arial, sans-serif;
     font-weight: normal;
 
     /* Prevent oversized unicode emojis from expanding the line height */
     line-height: 1;
 }
 
+.chat-entry .message-text .tag-emote {
+    text-box: trim-both cap alphabetic;
+    margin: 0 0.1em;
+    padding: 0.2em 0.2em;
+    background-color: #ffffff88;
+    box-shadow: inset 0 0 0.5em #ffffff;
+}
+
+.chat-entry .message-text .tag-cheer {
+    text-box: trim-both cap alphabetic;
+    margin: 0 0.1em;
+    padding: 0.2em 0.2em;
+    background-color: #ffbb0044;
+    box-shadow: inset 0 0 0.5em #ffbb00;
+}
+
+.chat-entry .message-text .tag-command-name {
+    margin: 0 0.2em;
+    padding: 0 0.3em;
+    background-image: linear-gradient(to top, transparent, #6644ffff 5% 10%, #3322aaff 20%, #000044ff 95%, transparent);
+    box-shadow: 0 0 0.5em -0.2em #000000;
+    color: #ffffff;
+}
+
+.chat-entry .message-text .tag-command-args {
+    margin: 0 0.1em;
+    padding: 0 0.2em;
+    background-image: linear-gradient(to top, transparent, #6644ffff 5% 10%, #3322aadd 20%, #00004444 95%, transparent);
+    color: #ffffff;
+}
+
+.chat-entry .message-text .tag-link {
+    text-decoration: underline;
+}
+
 .chat-entry .message-text img.emote {
-    height: 1lh;
-    vertical-align: top;
+    height: 1.25lh;
+    vertical-align: middle;
+}
+
+.chat-entry .message-text img.emote.emote-cheer {
+    -webkit-filter: drop-shadow(0 0 0.1em orange) drop-shadow(0 0 0.2em yellow);
+    filter: drop-shadow(0 0 0.1em orange) drop-shadow(0 0 0.2em yellow);
 }
 
 .chat-entry .footer-text {
+    display: block;
     position: absolute;
     z-index: 3;
 
     /* Text positioning: */
-    margin-left: 10.5em;
-    margin-top: -0.6em;
+    bottom: 0;
+    margin-left: 10em;
+    margin-right: 10em;
+    margin-bottom: 0.6em;
+    max-width: calc(100% - 20em);
 
     /* Text formatting: */
     color: white;
@@ -599,6 +647,66 @@
     font-size: 0.6em;
     padding-left: 0.4em;
     padding-right: 0.4em;
+}
+
+.chat-entry.message-highlight {
+    & .user-panel {
+        box-shadow:
+            /* [EDITED] Outer drop shadow: */
+            2px 2px 5px rgb(255 255 128 / 60%),
+            2px 2px 10px rgb(255 255 255 / 20%),
+
+            /* [UNEDITED] Inner shadow/highlight effects to simulate a rounded bevel: */
+            inset 0 0      0.04em 0.05em rgb(0 0 0 / 50%),
+            inset 0 0.04em 0.04em 0.11em var(--_user-panel-color-clamp),
+            inset 0 0.02em 0.02em 0.10em rgb(255 255 255 / 50%),
+            inset 0 0.04em 0.0em  0.16em rgb(0 0 0 / 50%);
+    }
+    & .message-panel {
+        background-image:
+            /* [UNEDITED] paper decal */       url("../images/paper-decal.png"),
+            /* [REMOVED]  hatch fade (top) */
+            /* [UNEDITED] hatch fade (all) */  linear-gradient(hsl(from var(--_message-panel-color-clamp) h s l / 50%)),
+            /* [UNEDITED] hatch decal */       url("../images/hatch-decal.png"),
+            /* [ADDED]    animated gradient */ linear-gradient(to right, #fc48a2, #ff8c00, #40e0d0, #8a2be2, #fc48a2);
+        background-position:
+            /* [UNEDITED] paper decal */       0 0,
+            /* [REMOVED]  hatch fade (top) */
+            /* [UNEDITED] hatch fade (all) */  0 0,
+            /* [UNEDITED] hatch decal */       0 0,
+            /* [ADDED]    animated gradient */ 0 0;
+        background-size:
+            /* [UNEDITED] paper decal */       5em,
+            /* [REMOVED]  hatch fade (top) */
+            /* [UNEDITED] hatch fade (all) */  100% 100%,
+            /* [UNEDITED] hatch decal */       3em,
+            /* [ADDED]    animated gradient */ 200% auto;
+        background-repeat:
+            /* [UNEDITED] paper decal */       repeat,
+            /* [REMOVED]  hatch fade (top) */
+            /* [UNEDITED] hatch fade (all) */  repeat,
+            /* [UNEDITED] hatch decal */       repeat,
+            /* [ADDED]    animated gradient */ repeat;
+        animation: message-panel-gradient-flow-right 4s linear infinite;
+    }
+}
+@keyframes message-panel-gradient-flow-right {
+    from {
+        background-position:
+            /* [UNEDITED] paper decal */       0 0,
+            /* [REMOVED]  hatch fade (top) */
+            /* [UNEDITED] hatch fade (all) */  0 0,
+            /* [UNEDITED] hatch decal */       0 0,
+            /* [ADDED]    animated gradient */ 0% center;
+    }
+    to {
+        background-position:
+            /* [UNEDITED] paper decal */       0 0,
+            /* [REMOVED]  hatch fade (top) */
+            /* [UNEDITED] hatch fade (all) */  0 0,
+            /* [UNEDITED] hatch decal */       0 0,
+            /* [ADDED]    animated gradient */ -200% center;
+    }
 }
 
 .chat-entry.role-vip {

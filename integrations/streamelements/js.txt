@@ -53,7 +53,7 @@
     // Called each time a widget event is received for processing
     window.addEventListener('onEventReceived', async function (obj) {
         const listener = obj.detail.listener;
-        console.log('onEventReceived: listener', listener);
+        console.log('onEventReceived: listener', `"${listener}"`);
         const eventInfo = obj.detail.event;
         console.log('onEventReceived: eventInfo', eventInfo);
 
@@ -65,14 +65,15 @@
                 if (stringInList(displayName, ignoreList) === false) {
                     const badges = eventInfo.data.badges;
                     const badgeTypeMap = themeOrchestrator.getBadgeTypeMap();
-                    const message = eventInfo.renderedText;
+                    const messageBody = new MessageBuilder(eventInfo.data.text, eventInfo.data.emotes, fieldData).build();
                     const messageFooter = '';
                     const userRoles = getUserRoles(eventInfo.data, botList);
+                    const bonusCssClasses = getBonusCssClasses(eventInfo.data.tags);
                     const userInlineStyleList = themeOrchestrator.getUserStyles(userRoles, eventInfo.data.displayColor);
                     const userId = eventInfo.data.userId;
                     const messageId = eventInfo.data.msgId;
                     console.group('New chat message');
-                    addChatMessage(displayName, sysName, badges, badgeTypeMap, message, messageFooter, userRoles, userInlineStyleList, userId, messageId);
+                    addChatMessage(displayName, sysName, badges, badgeTypeMap, messageBody, messageFooter, userRoles, bonusCssClasses, userInlineStyleList, userId, messageId);
                     console.groupEnd();
                 }
                 break;
@@ -105,42 +106,47 @@
                 console.log('Editor event:', `listener "${eventInfo.listener}"`, `field "${eventInfo.field}"`);
 
                 if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendDefaultMessage') {
-                    const { displayName, sysName, badges, message } = SampleMessagePool.getMessage(null);
+                    const { displayName, sysName, badges, dataTags, messageText, messageEmotes } = SampleMessagePool.getMessage(null);
+                    const messageBuilder = new MessageBuilder(messageText, messageEmotes, fieldData);
                     const userRoles = [];
                     console.group('[Editor]: Send default Message');
-                    await addTestMessage(displayName, sysName, badges, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, badges, dataTags, messageBuilder, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
 
                 else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendBroadcasterMessage') {
-                    const { displayName, sysName, badges, message } = SampleMessagePool.getMessage('broadcaster+');
+                    const { displayName, sysName, badges, dataTags, messageText, messageEmotes } = SampleMessagePool.getMessage('broadcaster+');
+                    const messageBuilder = new MessageBuilder(messageText, messageEmotes, fieldData);
                     const userRoles = ['broadcaster'];
                     console.group('[Editor]: Send Broadcaster Message');
-                    await addTestMessage(displayName, sysName, badges, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, badges, dataTags, messageBuilder, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
 
                 else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendModMessage') {
-                    const { displayName, sysName, badges, message } = SampleMessagePool.getMessage('moderator');
+                    const { displayName, sysName, badges, dataTags, messageText, messageEmotes } = SampleMessagePool.getMessage('moderator');
+                    const messageBuilder = new MessageBuilder(messageText, messageEmotes, fieldData);
                     const userRoles = ['moderator'];
                     console.group('[Editor]: Send Moderator Message');
-                    await addTestMessage(displayName, sysName, badges, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, badges, dataTags, messageBuilder, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
 
                 else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendVipMessage') {
-                    const { displayName, sysName, badges, message } = SampleMessagePool.getMessage('vip+');
+                    const { displayName, sysName, badges, dataTags, messageText, messageEmotes } = SampleMessagePool.getMessage('vip+');
+                    const messageBuilder = new MessageBuilder(messageText, messageEmotes, fieldData);
                     const userRoles = ['vip'];
                     console.group('[Editor]: Send Vip Message');
-                    await addTestMessage(displayName, sysName, badges, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, badges, dataTags, messageBuilder, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
 
                 else if (eventInfo.listener === 'widget-button' && eventInfo.field === 'SE_sendBotMessage') {
-                    const { displayName, sysName, badges, message } = SampleMessagePool.getMessage('bot+');
+                    const { displayName, sysName, badges, dataTags, messageText, messageEmotes } = SampleMessagePool.getMessage('bot+');
+                    const messageBuilder = new MessageBuilder(messageText, messageEmotes, fieldData);
                     const userRoles = ['bot'];
                     console.group('[Editor]: Send Bot Message');
-                    await addTestMessage(displayName, sysName, badges, message, userRoles, themeOrchestrator);
+                    await addTestMessage(displayName, sysName, badges, dataTags, messageBuilder, userRoles, themeOrchestrator);
                     console.groupEnd();
                 }
                 break;
@@ -158,19 +164,23 @@
 * @param {string} displayName
 * @param {string} sysName
 * @param {any[]} badges
-* @param {string} message
+* @param {any} dataTags
+* @param {MessageBuilder} messageBuilder
 * @param {string[]} userRoles
 * @param {ThemeOrchestrator} themeOrchestrator
 * @returns {Promise<void>}
 */
-async function addTestMessage(displayName, sysName, badges, message, userRoles, themeOrchestrator) {
+async function addTestMessage(displayName, sysName, badges, dataTags, messageBuilder, userRoles, themeOrchestrator) {
     const badgeTypeMap = themeOrchestrator.getBadgeTypeMap();
+
+    const messageBody = messageBuilder.build();
 
     const messageFooter = '[Sample Message]';
 
+    const bonusCssClasses = getBonusCssClasses(dataTags);
+
     const randomUserColor = '#' + generateRandomHexCode(6);
     console.info(`Random user color for sample message:  %c${randomUserColor}`, `background-color: ${randomUserColor}; color: black; border: 1px solid grey;`);
-
     const userInlineStyles = themeOrchestrator.getUserStyles(userRoles, randomUserColor);
 
     const userIdTest = `TEST_${sysName || displayName}`;
@@ -178,23 +188,26 @@ async function addTestMessage(displayName, sysName, badges, message, userRoles, 
     const msgIdCounter = await getNextMsgidCounter();
     const messageIdTest = `TEST_msg${String(msgIdCounter).padStart(10, '0')}`;
 
-    addChatMessage(displayName, sysName, badges, badgeTypeMap, message, messageFooter, userRoles, userInlineStyles, userIdTest, messageIdTest);
+    addChatMessage(displayName, sysName, badges, badgeTypeMap, messageBody, messageFooter, userRoles, bonusCssClasses, userInlineStyles, userIdTest, messageIdTest);
 }
 
 /**
 * @param {string} displayName
 * @param {string} sysName
 * @param {any[]} badges
-* @param {string} message
+* @param {string} messageBody
 * @param {string} messageFooter
 * @param {string[]} userRoles
+* @param {string[]} bonusCssClasses
 * @param {Array<{ cssProp: string, cssValue: string }>} userInlineStyleList
 * @param {string} userId
 * @param {string} messageId
 */
-function addChatMessage(displayName, sysName, badges, badgeTypeMap, message, messageFooter, userRoles, userInlineStyleList, userId, messageId) {
-    const themeCssClasses = userRoles.map(s => ` role-${s}`)
-                                     .join('');
+function addChatMessage(displayName, sysName, badges, badgeTypeMap, messageBody, messageFooter, userRoles, bonusCssClasses, userInlineStyleList, userId, messageId) {
+    const cssClasses = userRoles.map(s => `role-${s}`)
+                                .concat(bonusCssClasses)
+                                .map(s => ` ${s}`)
+                                .join('');
     
     let styleAttr = '';
     if (userInlineStyleList && userInlineStyleList.length > 0) {
@@ -205,22 +218,23 @@ function addChatMessage(displayName, sysName, badges, badgeTypeMap, message, mes
 
     let username = displayName;
     if (sysName && displayName.toLowerCase() !== sysName.toLowerCase()) {
-            username += ` <span class="sys-name">(${sysName})</span>`;
+        username += ` <span class="sys-name">(${sysName})</span>`;
     }
 
     let badgeMarkup = '';
     for (const badge of badges) {
-        const badgeTypeSpecifier = badgeTypeMap.has(badge.type) ? ` badge-${badgeTypeMap.get(badge.type)}` : '';
-        badgeMarkup += `<img alt=" " title="${badge.description}" src="${badge.url}" class="user-badge${badgeTypeSpecifier}"/>`;
+        const badgeTitleSafe = htmlEncodeAttribute(badge.description);
+        const badgeTypeSpecifier = badgeTypeMap.has(badge.type) ? `user-badge badge-${badgeTypeMap.get(badge.type)}` : 'user-badge';
+        badgeMarkup += `<img alt=" " title="${badgeTitleSafe}" src="${badge.url}" class="${badgeTypeSpecifier}"/>`;
     }
 
     const htmlBlock = `
-    <li class="chat-entry${themeCssClasses}" ${styleAttr} data-userid="${userId}" data-messageid="${messageId}">
+    <li class="chat-entry${cssClasses}" ${styleAttr} data-userid="${userId}" data-messageid="${messageId}">
         <div class="user-panel">
             <span class="username">${badgeMarkup}${username}</span>
         </div>
         <div class="message-panel">
-            <span class="message-text">${message}</span>
+            <div class="message-content-box"><span class="message-text">${messageBody}</span></div>
         </div>
         <footer class="footer-text">${messageFooter}</footer>
     </li>
@@ -357,6 +371,20 @@ function getUserRoles(eventData, botList) {
 }
 
 /**
+* @param {any} dataTags
+* @returns {string[]}
+*/
+function getBonusCssClasses(dataTags) {
+    let cssClasses = [];
+
+    if (dataTags['msg-id'] === 'highlighted-message') {
+        cssClasses.push('message-highlight');
+    }
+
+    return cssClasses;
+}
+
+/**
 * @param {string} value
 * @param {string[]} list
 * @returns {boolean}
@@ -387,6 +415,28 @@ function generateRandomHexCode(length) {
     const intMaxEx = 1 << (4 * length);  // 4 bits per hex digit
     const intRand = Math.floor(Math.random() * intMaxEx);
     return intRand.toString(16).padStart(length, '0');
+}
+
+/**
+* @param {string} innerText
+* @returns {string}
+*/
+function htmlEncodeInnerText(innerText) {
+    return innerText.replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+}
+
+/**
+* @param {string} attribute
+* @returns {string}
+*/
+function htmlEncodeAttribute(attribute) {
+    return attribute.replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&apos;");
 }
 
 
@@ -621,6 +671,9 @@ class ThemeOrchestrator {
         const cancelColorTargets = allTargets.filter(json => ['custom'].includes(json.option));
         
         let result = [];
+        if (userColor) {
+            result.push({ cssProp: '--user-color', cssValue: userColor });
+        }
         for (const [k,v] of Object.entries(this.#themeColorTargets)) {
             let applyUserColor = false;
 
@@ -654,7 +707,7 @@ class ThemeOrchestrator {
 
             if (applyUserColor === true && userColor)
             {
-                result.push({ cssProp: v.cssProp, cssValue: userColor });
+                result.push({ cssProp: v.cssProp, cssValue: 'var(--user-color)' });
             }
         }
 
@@ -667,7 +720,7 @@ class SampleMessagePool {
     static #badgeMap;
     /** @type {Readonly<Record<string, Readonly<{ displayName: string, sysName: string, userRoles: string[], userBadges: string[] }>>>} */
     static #usersMap;
-    /** @type {Readonly<Record<string, Readonly<{ text: string, messageUsers: string[] }>>>} */
+    /** @type {Readonly<Record<string, Readonly<{ data: any, messageUsers: string[] }>>>} */
     static #messageMap;
 
     static {
@@ -873,47 +926,47 @@ class SampleMessagePool {
         });
         this.#usersMap = Object.freeze({
             'broadcaster': Object.freeze({
-                displayName: 'Broadcaster', sysName: null,
+                displayName: 'Broadcaster', sysName: 'broadcaster',
                 userRoles: ['broadcaster'],
                 userBadges: ['broadcaster', 'subscriber_t3']
             }),
             'mod+sub1': Object.freeze({
-                displayName: 'Moderator', sysName: null,
+                displayName: 'Moderator', sysName: 'moderator',
                 userRoles: ['moderator'],
                 userBadges: ['moderator', 'subscriber_t1', 'sub-gifter_10']
             }),
             'mod1': Object.freeze({
-                displayName: 'OverNineThousand', sysName: null,
+                displayName: 'OverNineThousand', sysName: 'overninethousand',
                 userRoles: ['moderator'],
                 userBadges: ['lead_moderator', 'dragonwilds-prayer-icon']
             }),
             'vip+sub1': Object.freeze({
-                displayName: 'UnlimitedUserWorks', sysName: null,
+                displayName: 'UnlimitedUserWorks', sysName: 'unlimiteduserworks',
                 userRoles: ['vip'],
                 userBadges: ['vip', 'predictions_b1', 'subscriber_t1', 'hype-train_f']
             }),
             'vip1': Object.freeze({
-                displayName: 'Klaudia', sysName: null,
+                displayName: 'Klaudia', sysName: 'klaudia',
                 userRoles: ['vip'],
                 userBadges: ['vip', 'turbo']
             }),
             'sub1': Object.freeze({
-                displayName: 'UnnecessarilyLongUserName', sysName: null,
+                displayName: 'UnnecessarilyLongUserName', sysName: 'unnecessarilylongusername',
                 userRoles: [],
                 userBadges: ['subscriber_t1']
             }),
             'sub_t2': Object.freeze({
-                displayName: 'JoeKing', sysName: null,
+                displayName: 'JoeKing', sysName: 'joeking',
                 userRoles: [],
                 userBadges: ['subscriber_t2', 'founder', 'koromaru']
             }),
             'sub_t3': Object.freeze({
-                displayName: 'CrackedKorn', sysName: null,
+                displayName: 'CrackedKorn', sysName: 'crackedkorn',
                 userRoles: [],
                 userBadges: ['predictions_b1', 'subscriber_t3']
             }),
             'user1': Object.freeze({
-                displayName: 'NotACat', sysName: null,
+                displayName: 'NotACat', sysName: 'notacat',
                 userRoles: [],
                 userBadges: ['predictions_b2', 'artist-badge', 'bits_5000', 'bits-leader_1']
             }),
@@ -923,73 +976,301 @@ class SampleMessagePool {
                 userBadges: []
             }),
             'user3': Object.freeze({
-                displayName: 'NumberRhyme619', sysName: null,
+                displayName: 'NumberRhyme619', sysName: 'numberrhyme619',
                 userRoles: [],
                 userBadges: ['premium', 'no_video', 'pichu']
             }),
             'user4': Object.freeze({
-                displayName: 'VanguardVT', sysName: null,
+                displayName: 'VanguardVT', sysName: 'vanguardvt',
                 userRoles: [],
                 userBadges: ['predictions_p2', 'partner', 'clips-leader_1']
             }),
             'bot1': Object.freeze({
-                displayName: 'StreamElements', sysName: null,
+                displayName: 'StreamElements', sysName: 'streamelements',
                 userRoles: ['moderator', 'bot'],
                 userBadges: ['moderator', 'bot-badge']
             }),
             'bot2': Object.freeze({
-                displayName: 'Sery_Bot', sysName: null,
+                displayName: 'Sery_Bot', sysName: 'sery_bot',
                 userRoles: ['moderator', 'bot'],
                 userBadges: ['moderator', 'bot-badge']
             })
         });
         this.#messageMap = Object.freeze({
             'welcome': Object.freeze({
-                text: 'Welcome to the stream!',
+                data: {
+                    tags: { },
+                    text: 'Welcome to the stream!',
+                    emotes: []
+                },
                 messageUsers: ['broadcaster']
             }),
             'listen': Object.freeze({
-                text: '<img alt=" " title="MercyWing1" src="https://static-cdn.jtvnw.net/emoticons/v2/1003187/default/dark/2.0#e=0" class="emote"/>⚪<img alt=" " title="MercyWing2" src="https://static-cdn.jtvnw.net/emoticons/v2/1003189/default/dark/2.0#e=0" class="emote"/> Hey! Listen!',
+                data: {
+                    tags: { },
+                    text: 'MercyWing1 ⚪ MercyWing2  Hey!  Listen!',
+                    emotes: [
+                        {
+                            type: 'twitch',
+                            name: 'MercyWing1',
+                            id: '1003187',
+                            gif: false,
+                            animated: false,
+                            urls: {
+                                '1': 'https://static-cdn.jtvnw.net/emoticons/v2/1003187/static/dark/1.0',
+                                '2': 'https://static-cdn.jtvnw.net/emoticons/v2/1003187/static/dark/2.0',
+                                '4': 'https://static-cdn.jtvnw.net/emoticons/v2/1003187/static/dark/3.0'
+                            },
+                            start: 0,
+                            end: 10
+                        },
+                        {
+                            type: 'twitch',
+                            name: 'MercyWing2',
+                            id: '1003189',
+                            gif: false,
+                            animated: false,
+                            urls: {
+                                '1': 'https://static-cdn.jtvnw.net/emoticons/v2/1003189/static/dark/1.0',
+                                '2': 'https://static-cdn.jtvnw.net/emoticons/v2/1003189/static/dark/2.0',
+                                '4': 'https://static-cdn.jtvnw.net/emoticons/v2/1003189/static/dark/3.0'
+                            },
+                            start: 13,
+                            end: 23
+                        },
+                        {
+                            type: 'emoji',
+                            name: '26aa',
+                            id: '26aa',
+                            gif: false,
+                            urls: {
+                                '1': 'https://twemoji.maxcdn.com/36x36/26aa.png'
+                            }
+                        }
+                    ]
+                },
                 messageUsers: ['mod+sub1', 'mod1', 'user3']
             }),
             'pylons': Object.freeze({
-                text: 'You must construct additional pylons!',
+                data: {
+                    tags: { },
+                    text: 'You must construct additional pylons!',
+                    emotes: []
+                },
                 messageUsers: ['mod+sub1', 'mod1', 'vip+sub1', 'sub1', 'sub_t2', 'sub_t3', 'user1', 'user2', 'user3']
             }),
             'learn': Object.freeze({
-                text: 'Yes, please! We want to learn more from you, as a fellow fighting woman!',
+                data: {
+                    tags: { },
+                    text: 'Yes, please! We want to learn more from you, as a fellow fighting woman!',
+                    emotes: []
+                },
                 messageUsers: ['vip1']
             }),
             'kappa': Object.freeze({
-                text: '<img alt=" " title="Kappa" src="https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/2.0#e=0" class="emote"/>',
+                data: {
+                    tags: {
+                        'emote-only': '1'
+                    },
+                    text: 'Kappa',
+                    emotes: [
+                        {
+                            type: 'twitch',
+                            name: 'Kappa',
+                            id: '25',
+                            gif: false,
+                            animated: false,
+                            urls: {
+                                '1': 'https://static-cdn.jtvnw.net/emoticons/v2/25/static/dark/1.0',
+                                '2': 'https://static-cdn.jtvnw.net/emoticons/v2/25/static/dark/2.0',
+                                '4': 'https://static-cdn.jtvnw.net/emoticons/v2/25/static/dark/3.0'
+                            },
+                            start: 0,
+                            end: 5
+                        }
+                    ]
+                },
                 messageUsers: ['vip+sub1', 'sub1', 'sub_t2', 'sub_t3', 'user1', 'user2', 'user3']
             }),
             'table': Object.freeze({
-                text: '(╯°□°)╯︵ ┻━┻',
+                data: {
+                    tags: { },
+                    text: '(╯°□°)╯︵ ┻━┻',
+                    emotes: []
+                },
                 messageUsers: ['vip+sub1', 'sub1', 'sub_t2', 'sub_t3', 'user1', 'user2', 'user3']
             }),
             'lipsum': Object.freeze({
-                text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                data: {
+                    tags: { },
+                    text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                    emotes: []
+                },
                 messageUsers: ['user1', 'user2']
             }),
             'crown': Object.freeze({
-                text: 'Here.  You dropped this!  👑',
+                data: {
+                    tags: { },
+                    text: 'Here.  You dropped this!  👑',
+                    emotes: [
+                        {
+                            type: 'emoji',
+                            name: '1f451',
+                            id: '1f451',
+                            gif: false,
+                            urls: {
+                                '1': 'https://twemoji.maxcdn.com/36x36/1f451.png'
+                            }
+                        }
+                    ]
+                },
                 messageUsers: ['vip+sub1', 'sub_t2', 'user1', 'user3', 'user4']
             }),
+            'emotes': Object.freeze({
+                data: {
+                    tags: { },
+                    text: 'DoritosChip KappaCool ffzX BibleThump 🪫  Emote all the things!!',
+                    emotes: [
+                        {
+                            type: 'twitch',
+                            name: 'DoritosChip',
+                            id: '102242',
+                            gif: false,
+                            animated: false,
+                            urls: {
+                                '1': 'https://static-cdn.jtvnw.net/emoticons/v2/102242/static/dark/1.0',
+                                '2': 'https://static-cdn.jtvnw.net/emoticons/v2/102242/static/dark/2.0',
+                                '4': 'https://static-cdn.jtvnw.net/emoticons/v2/102242/static/dark/3.0'
+                            },
+                            start: 0,
+                            end: 11
+                        },
+                        {
+                            type: 'bttv',
+                            name: 'KappaCool',
+                            id: '560577560874de34757d2dc0',
+                            gif: false,
+                            animated: false,
+                            urls: {
+                                '1': 'https://cdn.betterttv.net/emote/560577560874de34757d2dc0/1x',
+                                '2': 'https://cdn.betterttv.net/emote/560577560874de34757d2dc0/2x',
+                                '4': 'https://cdn.betterttv.net/emote/560577560874de34757d2dc0/3x'
+                            },
+                            start: 12,
+                            end: 21
+                        },
+                        {
+                            type: 'ffz',
+                            name: 'ffzX',
+                            id: '720508',
+                            gif: false,
+                            animated: false,
+                            urls: {
+                                '1': 'https://cdn.frankerfacez.com/emote/720508/1',
+                                '2': 'https://cdn.frankerfacez.com/emote/720508/2',
+                                '4': 'https://cdn.frankerfacez.com/emote/720508/4'
+                            },
+                            start: 22,
+                            end: 26
+                        },
+                        {
+                            type: '7tv',
+                            name: 'BibleThump',
+                            id: '01J8NMZ2HG0005G1FWF2H9Y615',
+                            gif: false,
+                            animated: false,
+                            urls: {
+                                '1': 'https://cdn.7tv.app/emote/01J8NMZ2HG0005G1FWF2H9Y615/1x.webp',
+                                '2': 'https://cdn.7tv.app/emote/01J8NMZ2HG0005G1FWF2H9Y615/2x.webp',
+                                '3': 'https://cdn.7tv.app/emote/01J8NMZ2HG0005G1FWF2H9Y615/3x.webp',
+                                '4': 'https://cdn.7tv.app/emote/01J8NMZ2HG0005G1FWF2H9Y615/4x.webp'
+                            },
+                            start: 27,
+                            end: 37
+                        }
+                    ],
+                 },
+                messageUsers: ['vip+sub1', 'sub_t2', 'sub_t3', 'user3']
+            }),
+            'gg': Object.freeze({
+                data: {
+                    tags: {
+                        'bits': '100'
+                    },
+                    text: 'GG! Cheer100',
+                    emotes: [
+                        {
+                            type: 'cheer',
+                            name: 'Cheer100',
+                            gif: true,
+                            urls: {
+                                '1': 'https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/1.gif',
+                                '2': 'https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/2.gif',
+                                '3': 'https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/3.gif',
+                                '4': 'https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/4.gif',
+                                '1.5': 'https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/100/1.5.gif'
+                            },
+                            start: 4,
+                            end: 12
+                        }
+                    ],
+                },
+                messageUsers: ['mod1', 'vip+sub1', 'sub_t3', 'user2', 'user4']
+            }),
+            'notice': Object.freeze({
+                data: {
+                    tags: {
+                        'msg-id': 'highlighted-message'
+                    },
+                    text: 'Notice me, Sempai!!',
+                    emotes: []
+                },
+                messageUsers: ['sub1', 'user1', 'user2']
+            }),
             'lurk-cmd': Object.freeze({
-                text: '!lurk',
+                data: {
+                    tags: { },
+                    text: '!lurk',
+                    emotes: []
+                },
                 messageUsers: ['mod+sub1', 'mod1', 'vip+sub1', 'sub1', 'sub_t2', 'sub_t3', 'user1', 'user2', 'user3', 'user4']
             }),
             'so-cmd': Object.freeze({
-                text: '!so KeeperOfTheCool',
+                data: {
+                    tags: { },
+                    text: '!so KeeperOfTheCool',
+                    emotes: []
+                },
                 messageUsers: ['broadcaster', 'mod+sub1', 'mod1']
             }),
             'so-msg': Object.freeze({
-                text: 'Check out KeeperOfTheCool, they were streaming [Art] at https://twitch.tv/keeperofthecool',
+                data: {
+                    tags: { },
+                    text: 'Check out KeeperOfTheCool, they were streaming [Art] at https://twitch.tv/keeperofthecool',
+                    emotes: []
+                },
                 messageUsers: ['bot1']
             }),
             'ads': Object.freeze({
-                text: 'A 3 minute ad break is starting! Thank you for sticking with us through this break! <img alt=" " title="seryboDance" src="https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6b30e6913df444a18638bd61781e7c6f/default/dark/2.0#e=0" class="emote"/> Ads help support my content. Consider subscribing to remove ads and support the stream!',
+                data: {
+                    tags: { },
+                    text: 'A 3 minute ad break is starting! Thank you for sticking with us through this break! seryboDance Ads help support my content. Consider subscribing to remove ads and support the stream!',
+                    emotes: [
+                        {
+                            type: 'twitch',
+                            name: 'seryboDance',
+                            id: 'emotesv2_6b30e6913df444a18638bd61781e7c6f',
+                            gif: false,
+                            urls: {
+                                '1': 'https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6b30e6913df444a18638bd61781e7c6f/default/dark/1.0',
+                                '2': 'https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6b30e6913df444a18638bd61781e7c6f/default/dark/2.0',
+                                '4': 'https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6b30e6913df444a18638bd61781e7c6f/default/dark/3.0'
+                            },
+                            start: 84,
+                            end: 95
+                        }
+                    ]
+                },
                 messageUsers: ['bot2']
             })
         });
@@ -1016,28 +1297,23 @@ class SampleMessagePool {
         }
 
         const channelSubBadges = apiResult.filter(j => j.set_id === 'subscriber')[0];
-        console.log('>> channelSubBadges', channelSubBadges);
 
         if (channelSubBadges) {
             const badgeVersions = channelSubBadges.versions.map(v => ({ _idNumeric: /^\d+$/.test(v.id) ? Number(v.id) : null, ...v }));
-            console.log('>> badgeVersions', badgeVersions);
 
             const tier1Badges = badgeVersions.filter(v => v._idNumeric !== null && v._idNumeric < 2000);
-            console.log('>> tier1Badges', tier1Badges);
             const selectedTier1Index = Math.floor(Math.random() * tier1Badges.length);
             SampleMessagePool.#badgeMap['subscriber_t1'].version     = tier1Badges[selectedTier1Index].id;
             SampleMessagePool.#badgeMap['subscriber_t1'].url         = tier1Badges[selectedTier1Index].image_url_4x;
             SampleMessagePool.#badgeMap['subscriber_t1'].description = tier1Badges[selectedTier1Index].title;
 
             const tier2Badges = badgeVersions.filter(v => v._idNumeric !== null && v._idNumeric >= 2000 && v._idNumeric < 3000);
-            console.log('>> tier2Badges', tier2Badges);
             const selectedTier2Index = Math.floor(Math.random() * tier2Badges.length);
             SampleMessagePool.#badgeMap['subscriber_t2'].version     = tier2Badges[selectedTier2Index].id;
             SampleMessagePool.#badgeMap['subscriber_t2'].url         = tier2Badges[selectedTier2Index].image_url_4x;
             SampleMessagePool.#badgeMap['subscriber_t2'].description = tier2Badges[selectedTier2Index].title;
 
             const tier3Badges = badgeVersions.filter(v => v._idNumeric !== null && v._idNumeric >= 3000);
-            console.log('>> tier3Badges', tier3Badges);
             const selectedTier3Index = Math.floor(Math.random() * tier3Badges.length);
             SampleMessagePool.#badgeMap['subscriber_t3'].version     = tier3Badges[selectedTier3Index].id;
             SampleMessagePool.#badgeMap['subscriber_t3'].url         = tier3Badges[selectedTier3Index].image_url_4x;
@@ -1050,7 +1326,7 @@ class SampleMessagePool {
 
     /**
     * @param {string} role
-    * @returns {{ displayName: string, sysName: string, badges: any[], message: string }}
+    * @returns {{ displayName: string, sysName: string, badges: any[], dataTags: any, messageText: string, messageEmotes: any[] }}
     */
     static getMessage(role) {
         // Pick a user which matches the specified role
@@ -1077,6 +1353,232 @@ class SampleMessagePool {
         const selectedMessageIndex = Math.floor(Math.random() * messageMatches_kvp.length);
         const selectedMessage = { _matchKey: messageMatches_kvp[selectedMessageIndex][0], ...messageMatches_kvp[selectedMessageIndex][1] };
 
-        return { displayName: selectedUser.displayName, sysName: selectedUser.sysName, badges: badges, message: selectedMessage.text };
+        return {
+            displayName: selectedUser.displayName,
+            sysName: selectedUser.sysName,
+            badges: badges,
+            dataTags: selectedMessage.data.tags,
+            messageText: selectedMessage.data.text,
+            messageEmotes: selectedMessage.data.emotes
+        };
+    }
+}
+
+class MessageBuilder {
+    /** @type {Readonly<Record<string, number>>} */
+    static #emoteFlags;
+
+    /** @type {string} */
+    #text;
+    /** @type {any[]} */
+    #emotes;
+    /** @type {number} */
+    #emoteOptions;
+    /** @type {boolean} */
+    #cheerOption;
+    /** @type {boolean} */
+    #commandTagOption;
+    /** @type {boolean} */
+    #linkTagOption;
+
+    static {
+        this.#emoteFlags = Object.freeze({
+            'none':   0,
+            'twitch': 1 << 0,
+            'bttv':   1 << 1,
+            'ffz':    1 << 2,
+            '7tv':    1 << 3
+        });
+    }
+
+    /**
+    * @param {string} text
+    * @param {any[]} emotes
+    * @param {SeRecord} fieldData
+    */
+    constructor(text, emotes, fieldData) {
+        this.#text = text;
+        this.#emotes = emotes;
+
+        this.#emoteOptions = Object.entries(fieldData).map(([k,v]) => ({ field: k, value: v, match: k.match(/^SE_emotes(\w+)_option$/) }))
+                                                      .filter(json => json.match && json.value === true)
+                                                      .reduce((acc,json) => {
+                                                          const flag = MessageBuilder.#emoteFlags[json.match[1].toLowerCase()] || 0;
+                                                          return acc | flag;
+                                                      }, 0);
+        this.#cheerOption = fieldData['SE_emotesCheer_option'] || false;
+        this.#commandTagOption = fieldData['SE_commands_option'] || false;
+        this.#linkTagOption = fieldData['SE_links_option'] || false;
+    }
+
+    /**
+    * @returns {string}
+    */
+    build() {
+        // Check if this is a command (starts with !)
+        const commandMatch = this.#text.match(/^\s*(!\S+)\s*/d);
+        let commandArgsFound;
+
+        let builder = '';
+        let textIndex = 0;
+        let positionOrderedEmotes = this.#emotes.filter(e => e.start !== undefined)
+                                                .sort((a,b) => a.start - b.start);
+        while (textIndex < this.#text.length) {
+            // Get next emote
+            const emote = positionOrderedEmotes.shift();
+
+            // [INITIAL LOOP]
+            // Command found: tag command name and initiate tag for any additional command arguments (if connamd tagging is enabled)
+            if (this.#commandTagOption && textIndex === 0 && commandMatch) {
+                const commandNameStart = commandMatch.indices[1][0];
+                const commandNameEnd = commandMatch.indices[1][1];
+                if (!(emote && emote.start <= commandNameStart))
+                {
+                    const matchLength = commandMatch[0].length;
+                    const leadWhitespacce = this.#text.slice(0, commandNameStart);
+                    const commandName = this.#htmlEncodeInnerText(this.#text.slice(commandNameStart, commandNameEnd));
+                    const tailWhitespacce = this.#text.slice(commandNameEnd, matchLength);
+                    const commandNameMarkup = `${leadWhitespacce}<span class="tag-command-name">${commandName}</span>${tailWhitespacce}`;
+                    builder += commandNameMarkup;
+                    textIndex = matchLength;
+
+                    commandArgsFound = (textIndex < this.#text.length);
+                    if (commandArgsFound) {
+                        builder += '<span class="tag-command-args">';
+                    }
+                }
+            }
+
+            // Emote found:  Render text leading up to the emote and then process the emote tag
+            if (emote) {
+                if (textIndex < emote.start) {
+                    const textSlice = this.#text.slice(textIndex, emote.start);
+                    builder += this.#renderText(textSlice);
+                    textIndex = emote.start;
+                }
+                const emoteTag = this.#htmlEncodeInnerText(this.#text.slice(emote.start, emote.end));
+                builder += this.#renderEmote(emoteTag, emote);
+                textIndex = emote.end;
+            }
+
+            // Emote not found:  Render all remaining text
+            else {
+                const textSlice = this.#text.slice(textIndex);
+                builder += this.#renderText(textSlice);
+                textIndex = this.#text.length;
+            }
+
+            // [FINAL LOOP]
+            // Add closing tag for command arguments
+            if (this.#commandTagOption && textIndex >= this.#text.length && commandMatch && commandArgsFound) {
+                builder += '</span>';
+            }
+        }
+
+        return builder;
+    }
+
+     /**
+    * @param {string} emoteTag
+    * @param {any} emoteData
+    * @returns {string}
+    */
+    #renderEmote(emoteTag, emoteData) {
+        // Identify the type of emote being processed (standard [twitch,bttv,ffz,7tv] or cheer) and if emote conversion is enabled for that type
+        const isCheerEmote = emoteData.type === 'cheer';
+        const convertEmote = MessageBuilder.#emoteFlags[emoteData.type]
+                          && (MessageBuilder.#emoteFlags[emoteData.type] & this.#emoteOptions) === MessageBuilder.#emoteFlags[emoteData.type];
+        const convertCheer = this.#cheerOption
+                          && isCheerEmote;
+
+        // Conversion enabled for the emote type:  Replace text with <img/> and tag with corresponding css classes matching the type
+        if (convertEmote || convertCheer) {
+            const orderedImageScales = Object.entries(emoteData.urls).filter(([k,v]) => /^\d+(\.\d+)?$/.test(k))
+                                                                     .map(([k,v]) => ({ scale: Number(k), url: v }))
+                                                                     .sort((a,b) => a.scale - b.scale);
+            const imageTitle = this.#htmlEncodeAttribute(emoteData.name);
+            const imageSrc = orderedImageScales[orderedImageScales.length-1].url;
+            const imageSrcset = orderedImageScales.filter(i => [1,2,4].includes(i.scale))
+                                                  .map(i => `${i.url} ${i.scale}x`)
+                                                  .join(', ');
+            const imageCssClasses = isCheerEmote ? 'emote emote-cheer' : `emote emote-${emoteData.type}`;
+            const imageMarkup = `<img alt=" " title="${imageTitle}" src="${imageSrc}" srcset="${imageSrcset}" class="${imageCssClasses}"/>`;
+
+            return imageMarkup;
+        }
+
+        // Conversion for the emote type is disabled:  Keep emote text, but tag it with css classes corresponding to the type
+        else {
+            const tagName = isCheerEmote ? 'tag-cheer' : `tag-emote emote-${emoteData.type}`;
+            const emoteTagSafe = this.#htmlEncodeInnerText(emoteTag);
+            const tagMarkup = `<span class="${tagName}">${emoteTagSafe}</span>`;
+            
+            return tagMarkup;
+        }
+    }
+
+     /**
+    * @param {string} text
+    * @returns {string}
+    */
+    #renderText(text) {
+        let textIndex = 0;
+        let builder = '';
+
+        // Process each word individually
+        const wordMatches = [...text.matchAll(/\s*(\S+)/gd)];
+        for (const wordMatch of wordMatches) {
+            const wordStart = wordMatch.indices[1][0];
+            const wordEnd = wordMatch.indices[1][1];
+            const leadWhitespacce = text.slice(textIndex, wordStart);
+            const word = text.slice(wordStart, wordEnd);
+
+            let wordMarkup;
+            // If the word contains a hyperlink (and link tagging is enabled), tag it with the tag-link css class
+            const weblinkMatch = word.match(/(?:https?:\/\/)?(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*[-a-zA-Z0-9@:%_\+~#&\/=])?/);
+            if (this.#linkTagOption && weblinkMatch) {
+                const weblinkStart = weblinkMatch.index;
+                const weblinkEnd = weblinkStart + weblinkMatch[0].length;
+                const lead =  this.#htmlEncodeInnerText(word.slice(0, weblinkStart));
+                const weblink = this.#htmlEncodeInnerText(word.slice(weblinkStart, weblinkEnd));
+                const tail = this.#htmlEncodeInnerText(word.slice(weblinkEnd));
+                wordMarkup = `${lead}<span class="tag-link">${weblink}</span>${tail}`;
+            }
+            // Default behavior, render word normally
+            else {
+                wordMarkup = this.#htmlEncodeInnerText(word);
+            }
+
+            builder += `${leadWhitespacce}${wordMarkup}`;
+            textIndex = wordEnd;
+        }
+        if (textIndex < text.length) {
+            const tailWhitespace = text.slice(textIndex);
+            builder += tailWhitespace;
+        }
+        
+        return builder;
+    }
+
+     /**
+    * @param {string} innerText
+    * @returns {string}
+    */
+    #htmlEncodeInnerText(innerText) {
+        return innerText.replace(/&/g, "&amp;")
+                        .replace(/</g, "&lt;")
+                        .replace(/>/g, "&gt;");
+    }
+
+     /**
+    * @param {string} attribute
+    * @returns {string}
+    */
+    #htmlEncodeAttribute(attribute) {
+        return attribute.replace(/&/g, "&amp;")
+                        .replace(/</g, "&lt;")
+                        .replace(/>/g, "&gt;")
+                        .replace(/"/g, "&quot;")
+                        .replace(/'/g, "&apos;");
     }
 }

@@ -5,7 +5,8 @@
     "min": 8,
     "max": 100,
     "step": 1,
-    "value": 14
+    "value": 18,
+    "group": "Layout"
   },
   "SE_sendDefaultMessage": {
     "type": "button",
@@ -619,6 +620,48 @@
     "type": "hidden",
     "label": "Active prediction badges are always placed in the top-right corner of the Message Panel.",
     "group": "✨ Badges"
+  },
+  "SE_emotesTwitch_option": {
+    "type": "checkbox",
+    "label": "Twitch emotes",
+    "value": true,
+    "group": "⚙️ Config"
+  },
+  "SE_emotesBTTV_option": {
+    "type": "checkbox",
+    "label": "BetterTTV emotes",
+    "value": true,
+    "group": "⚙️ Config"
+  },
+  "SE_emotesFFZ_option": {
+    "type": "checkbox",
+    "label": "FrankerFaceZ emotes",
+    "value": true,
+    "group": "⚙️ Config"
+  },
+  "SE_emotes7TV_option": {
+    "type": "checkbox",
+    "label": "7TV emotes",
+    "value": true,
+    "group": "⚙️ Config"
+  },
+  "SE_emotesCheer_option": {
+    "type": "checkbox",
+    "label": "Cheer emotes",
+    "value": true,
+    "group": "⚙️ Config"
+  },
+  "SE_commands_option": {
+    "type": "checkbox",
+    "label": "Tag !commands",
+    "value": true,
+    "group": "⚙️ Config"
+  },
+  "SE_links_option": {
+    "type": "checkbox",
+    "label": "Tag hyperlinks",
+    "value": true,
+    "group": "⚙️ Config"
   },
   "SE_botList": {
     "type": "text",
