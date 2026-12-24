@@ -10,6 +10,7 @@
     flex-direction: column;
     justify-content: flex-end;
     align-content: flex-start;
+    interpolate-size: allow-keywords;
 
     /* To get the flex items positioned at the bottom of the twitch-chat container, a container height must be explicitly set */
     /* This forces the container to expand to fill its available space, leaving any unused space within the top of the container */
@@ -58,6 +59,22 @@
     /* Drop shadow: */
     -webkit-filter: drop-shadow(2px 2px 2px rgb(0 0 0 / 40%));
     filter: drop-shadow(2px 2px 2px rgb(0 0 0 / 40%));
+
+    animation: chat-entry_fade-in 0.5s ease-out forwards;
+}
+@keyframes chat-entry_fade-in {
+    from {
+        opacity: 0%;
+        height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 100%;
+        height: auto;
+        transform: translateY(0);
+    }
 }
 
 .chat-entry .user-panel {
@@ -637,7 +654,7 @@
     bottom: 0;
     margin-left: 10em;
     margin-right: 10em;
-    margin-bottom: 0.6em;
+    margin-bottom: 0.3em;
     max-width: calc(100% - 20em);
 
     /* Text formatting: */
@@ -688,10 +705,11 @@
             /* [UNEDITED] hatch fade (all) */  repeat,
             /* [UNEDITED] hatch decal */       repeat,
             /* [ADDED]    animated gradient */ repeat;
-        animation: message-panel-gradient-flow-right 4s linear infinite;
+
+        animation: message-panel_gradient-flow-right 4s linear infinite;
     }
 }
-@keyframes message-panel-gradient-flow-right {
+@keyframes message-panel_gradient-flow-right {
     from {
         background-position:
             /* [UNEDITED] paper decal */       0 0,

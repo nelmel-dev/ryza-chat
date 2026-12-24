@@ -13,12 +13,11 @@
     // Called once the custom widget is fully loaded (and after each time the widget does a refresh)
     window.addEventListener('onWidgetLoad', async function (obj) {
         // Fetch field/session data exposed through the widget
-        console.log('>> onWidgetLoad: obj', obj);
         fieldData = obj.detail.fieldData;
         sessionData = obj.detail.session.data;
         console.log('onWidgetLoad: fieldData', fieldData);
         console.log('onWidgetLoad: sessionData', sessionData);
-        
+
         // Prepare the theme orchestrator based on current settings from the theme fields
         const themeDefaultRoleName = 'default';
         const themeRankedSpecialtyRoleNames = new Map([
@@ -41,7 +40,7 @@
 
         // Apply an inline <style> block to the widget containing the global theme options
         const widgetStyleBlock = createWidgetStyleBlock(themeOrchestrator, 'widget-dynamic-styles');
-        console.log('widgetStyleBlock', widgetStyleBlock);
+        console.info('widgetStyleBlock', widgetStyleBlock);
         document.head.append(widgetStyleBlock);
 
         // Comfigure the badges in the SampleMessagePool to use the subscriber badges from the current user's channel
@@ -171,16 +170,17 @@
 * @returns {Promise<void>}
 */
 async function addTestMessage(displayName, sysName, badges, dataTags, messageBuilder, userRoles, themeOrchestrator) {
+    const randomUserColor = '#' + generateRandomHexCode(6);
+    console.info(`Random --user-color for sample message:  %c  %c${randomUserColor}`, `background-color: ${randomUserColor}; color: black; border: 1px solid grey;`, '');
+
     const badgeTypeMap = themeOrchestrator.getBadgeTypeMap();
 
     const messageBody = messageBuilder.build();
 
-    const messageFooter = '[Sample Message]';
+    const messageFooter = `[Sample&nbsp;Message] &nbsp; &#8209;&#8209;user&#8209;color:&nbsp;<span style="background-color: ${randomUserColor}; color: black; border: 1px solid grey;">&nbsp;&nbsp;&nbsp;</span>${randomUserColor.toUpperCase()}`;
 
     const bonusCssClasses = getBonusCssClasses(dataTags);
 
-    const randomUserColor = '#' + generateRandomHexCode(6);
-    console.info(`Random user color for sample message:  %c${randomUserColor}`, `background-color: ${randomUserColor}; color: black; border: 1px solid grey;`);
     const userInlineStyles = themeOrchestrator.getUserStyles(userRoles, randomUserColor);
 
     const userIdTest = `TEST_${sysName || displayName}`;
@@ -208,7 +208,7 @@ function addChatMessage(displayName, sysName, badges, badgeTypeMap, messageBody,
                                 .concat(bonusCssClasses)
                                 .map(s => ` ${s}`)
                                 .join('');
-    
+
     let styleAttr = '';
     if (userInlineStyleList && userInlineStyleList.length > 0) {
         const userInlineStyles = userInlineStyleList.map(s => `${s.cssProp}: ${s.cssValue};`)
@@ -243,7 +243,7 @@ function addChatMessage(displayName, sysName, badges, badgeTypeMap, messageBody,
     const containers = document.querySelectorAll('.twitch-chat');
     for (const container of containers) {
         container.insertAdjacentHTML('beforeend', htmlBlock);
-        console.log('Added chat entry:', container.lastElementChild);
+        console.info('Added chat entry:', container.lastElementChild);
     }
 }
 
@@ -259,12 +259,12 @@ function removeSingleMessage(messageId) {
         const targets = container.querySelectorAll(`.chat-entry[data-messageid="${messageId}"]`);
         for (const target of targets) {
             target.remove();
-            console.log(`Removed chat entry with messageid "${messageId}":`, target);
+            console.info(`Removed chat entry with messageid "${messageId}":`, target);
             itemsRemoved++;
         }
     }
 
-    console.log(`${itemsRemoved} messages removed`);
+    console.info(`${itemsRemoved} messages removed`);
     return itemsRemoved;
 }
 
@@ -280,12 +280,12 @@ function removeAllMessagesFromUser(userId) {
         const targets = container.querySelectorAll(`.chat-entry[data-userid="${userId}"]`);
         for (const target of targets) {
             target.remove();
-            console.log(`Removed chat entry with userid "${userId}":`, target);
+            console.info(`Removed chat entry with userid "${userId}":`, target);
             itemsRemoved++;
         }
     }
 
-    console.log(`${itemsRemoved} messages removed`);
+    console.info(`${itemsRemoved} messages removed`);
     return itemsRemoved;
 }
 
@@ -301,12 +301,12 @@ function removeAllMessages() {
         for (const target of targets) {
             const messageId = target.getAttribute('data-messageid');
             target.remove();
-            console.log(`Removed chat entry with messageid "${messageId}":`, target);
+            console.info(`Removed chat entry with messageid "${messageId}":`, target);
             itemsRemoved++;
         }
     }
 
-    console.log(`${itemsRemoved} messages removed`);
+    console.info(`${itemsRemoved} messages removed`);
     return itemsRemoved;
 }
 
@@ -548,7 +548,7 @@ class ThemeOrchestrator {
                                                                                regexMatch: k.match(regex),
                                                                                color: v
                                                                             }))
-                                                        .filter(json => json.regexMatch);
+                                                            .filter(json => json.regexMatch);
         for (const customColor of customColors)
         {
             let cssValue;
@@ -595,7 +595,7 @@ class ThemeOrchestrator {
         for (const rank of sortedRanks) {
             const roleName = this.#themeRankedSpecialtyRoleNames.get(rank);
             const styleList = this.getSpecializedRoleStyles(roleName);
-            rankedStyleList.push({ rank: rank, roleName: roleName, styleList: styleList})
+            rankedStyleList.push({ rank: rank, roleName: roleName, styleList: styleList});
         }
 
         return rankedStyleList;
@@ -663,13 +663,13 @@ class ThemeOrchestrator {
                                                                               regexMatch: k.match(/^SE_([^_]+)_([^_]+)_option$/),
                                                                               option: v
                                                                            }))
-                                                           .filter(json => json.regexMatch);
-        
+                                                          .filter(json => json.regexMatch);
+
         // If any of the user color options are chosen, then apply the user color
         const applyColorTargets = allTargets.filter(json => ['user','user-c','user-d'].includes(json.option));
         // If the custom color option is chosen, then cancel out the user color
         const cancelColorTargets = allTargets.filter(json => ['custom'].includes(json.option));
-        
+
         let result = [];
         if (userColor) {
             result.push({ cssProp: '--user-color', cssValue: userColor });
@@ -1288,9 +1288,8 @@ class SampleMessagePool {
             if (!response.ok) {
                 throw new Error(`HTTP error ${response.status}`);
             }
-            
+
             apiResult = await response.json();
-            console.log('>> apiResult', apiResult);
         }
         catch (error) {
                 console.error(`Fetch failed for ${url}`, error);
@@ -1342,7 +1341,7 @@ class SampleMessagePool {
         console.assert(userMatches_kvp.length > 0, `%cSampleMessagePool:getMessage()%c No users found for role ${role}`, 'font-weight:bold;', '');
         const selectedUserIndex = Math.floor(Math.random() * userMatches_kvp.length);
         const selectedUser = { _matchKey: userMatches_kvp[selectedUserIndex][0], ...userMatches_kvp[selectedUserIndex][1] };
-        
+
         // Get the user's current badges
         const badges = selectedUser.userBadges.map(s => SampleMessagePool.#badgeMap[s]);
 
@@ -1512,7 +1511,7 @@ class MessageBuilder {
             const tagName = isCheerEmote ? 'tag-cheer' : `tag-emote emote-${emoteData.type}`;
             const emoteTagSafe = this.#htmlEncodeInnerText(emoteTag);
             const tagMarkup = `<span class="${tagName}">${emoteTagSafe}</span>`;
-            
+
             return tagMarkup;
         }
     }
@@ -1556,7 +1555,7 @@ class MessageBuilder {
             const tailWhitespace = text.slice(textIndex);
             builder += tailWhitespace;
         }
-        
+
         return builder;
     }
 
